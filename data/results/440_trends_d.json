@@ -1,0 +1,111 @@
+{
+  "appid": 440,
+  "method": "v2",
+  "frequency": "D",
+  "min_reviews_per_window": 10,
+  "n_reviews": 200,
+  "windows": [
+    {
+      "period_start_utc": "2026-10-09",
+      "n_reviews": 50,
+      "sufficient_sample": true,
+      "pct_steam_recommended": 90.0,
+      "predicted_sentiment": {
+        "positive": 22,
+        "negative": 2,
+        "mixed": 26
+      },
+      "theme_mentions": {
+        "gameplay": 2,
+        "performance": 3,
+        "price_value": 2,
+        "multiplayer": 3,
+        "developer_support": 6
+      },
+      "theme_mention_pct": {
+        "gameplay": 4.0,
+        "performance": 6.0,
+        "price_value": 4.0,
+        "multiplayer": 6.0,
+        "developer_support": 12.0
+      }
+    },
+    {
+      "period_start_utc": "2026-10-10",
+      "n_reviews": 104,
+      "sufficient_sample": true,
+      "pct_steam_recommended": 96.2,
+      "predicted_sentiment": {
+        "positive": 51,
+        "negative": 9,
+        "mixed": 44
+      },
+      "theme_mentions": {
+        "gameplay": 2,
+        "story": 3,
+        "graphics": 1,
+        "performance": 5,
+        "bugs": 1,
+        "price_value": 4,
+        "content_length": 3,
+        "multiplayer": 8,
+        "difficulty": 4,
+        "monetization": 4,
+        "developer_support": 5
+      },
+      "theme_mention_pct": {
+        "gameplay": 1.9,
+        "story": 2.9,
+        "graphics": 1.0,
+        "performance": 4.8,
+        "bugs": 1.0,
+        "price_value": 3.8,
+        "content_length": 2.9,
+        "multiplayer": 7.7,
+        "difficulty": 3.8,
+        "monetization": 3.8,
+        "developer_support": 4.8
+      }
+    },
+    {
+      "period_start_utc": "2026-10-11",
+      "n_reviews": 46,
+      "sufficient_sample": true,
+      "pct_steam_recommended": 87.0,
+      "predicted_sentiment": {
+        "positive": 17,
+        "negative": 5,
+        "mixed": 24
+      },
+      "theme_mentions": {
+        "price_value": 1,
+        "content_length": 4,
+        "multiplayer": 6,
+        "difficulty": 1,
+        "developer_support": 2
+      },
+      "theme_mention_pct": {
+        "price_value": 2.2,
+        "content_length": 8.7,
+        "multiplayer": 13.0,
+        "difficulty": 2.2,
+        "developer_support": 4.3
+      }
+    }
+  ],
+  "first_to_last_sufficient_window": {
+    "from_period": "2026-10-09",
+    "to_period": "2026-10-11",
+    "steam_recommended_percentage_point_change": -3.0,
+    "theme_mention_percentage_point_change": {
+      "gameplay": -4.0,
+      "performance": -6.0,
+      "price_value": -1.8,
+      "content_length": 8.7,
+      "multiplayer": 7.0,
+      "difficulty": 2.2,
+      "developer_support": -7.7
+    }
+  },
+  "limitations": "Convenience sample from saved Steam pages; windows are UTC review creation dates. No patch attribution or population-level inference; small windows are flagged."
+}

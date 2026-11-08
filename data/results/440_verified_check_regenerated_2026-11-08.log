@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "problems": [],
+  "balance": {
+    "n_reviews": 50,
+    "n_human": 50,
+    "thumbs_up": 48,
+    "thumbs_down": 2,
+    "median_length": 17.5,
+    "long_reviews": 25,
+    "true_sentiment_counts": {
+      "positive": 33,
+      "negative": 3,
+      "mixed": 14
+    },
+    "overlap_with_dev": 0
+  }
+}

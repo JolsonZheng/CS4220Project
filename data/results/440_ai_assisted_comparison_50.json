@@ -1,0 +1,471 @@
+{
+  "n_common": 50,
+  "summary": {
+    "keyword_baseline_v1": {
+      "sentiment_accuracy": 0.44,
+      "sentiment_coverage": 0.34,
+      "praise_recall": 0.042,
+      "complaints_recall": 0.0
+    },
+    "keyword_baseline_v2": {
+      "sentiment_accuracy": 0.58,
+      "sentiment_coverage": 0.5,
+      "praise_recall": 0.25,
+      "complaints_recall": 0.3
+    }
+  },
+  "methods": {
+    "keyword_baseline_v1": {
+      "n_compared": 50,
+      "label_sources": {
+        "ai_assisted": 50
+      },
+      "true_sentiment_counts": {
+        "positive": 24,
+        "negative": 7,
+        "mixed": 19
+      },
+      "sentiment_accuracy": 0.44,
+      "sentiment_coverage": 0.34,
+      "polar_accuracy": 0.588,
+      "sentiment_confusion": {
+        "positive": {
+          "positive": 9,
+          "negative": 0,
+          "mixed": 15
+        },
+        "negative": {
+          "positive": 0,
+          "negative": 1,
+          "mixed": 6
+        },
+        "mixed": {
+          "positive": 7,
+          "negative": 0,
+          "mixed": 12
+        }
+      },
+      "n_disagreements": 28,
+      "disagreements": [
+        {
+          "recommendation_id": "237433493",
+          "true": "positive",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237403121",
+          "true": "positive",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237313984",
+          "true": "positive",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237321055",
+          "true": "positive",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237454370",
+          "true": "positive",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237283524",
+          "true": "positive",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237414689",
+          "true": "negative",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237334962",
+          "true": "mixed",
+          "pred": "positive"
+        },
+        {
+          "recommendation_id": "237269528",
+          "true": "positive",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237281066",
+          "true": "negative",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237420220",
+          "true": "negative",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237367072",
+          "true": "mixed",
+          "pred": "positive"
+        },
+        {
+          "recommendation_id": "237290550",
+          "true": "positive",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237422927",
+          "true": "positive",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237413083",
+          "true": "positive",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237306520",
+          "true": "negative",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237366316",
+          "true": "mixed",
+          "pred": "positive"
+        },
+        {
+          "recommendation_id": "237319476",
+          "true": "negative",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237319619",
+          "true": "positive",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237342213",
+          "true": "mixed",
+          "pred": "positive"
+        },
+        {
+          "recommendation_id": "237351129",
+          "true": "mixed",
+          "pred": "positive"
+        },
+        {
+          "recommendation_id": "237304858",
+          "true": "positive",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237389691",
+          "true": "positive",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237381204",
+          "true": "mixed",
+          "pred": "positive"
+        },
+        {
+          "recommendation_id": "237427443",
+          "true": "positive",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237336605",
+          "true": "negative",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237439294",
+          "true": "mixed",
+          "pred": "positive"
+        },
+        {
+          "recommendation_id": "237416862",
+          "true": "positive",
+          "pred": "mixed"
+        }
+      ],
+      "themes": {
+        "praise": {
+          "precision": 0.2,
+          "recall": 0.042,
+          "support": 24
+        },
+        "complaints": {
+          "precision": null,
+          "recall": 0.0,
+          "support": 20
+        },
+        "mentions": {
+          "precision": 0.333,
+          "recall": 0.071,
+          "support": 42
+        }
+      },
+      "per_theme": {
+        "gameplay": {
+          "precision": null,
+          "recall": 0.0,
+          "support": 19
+        },
+        "story": {
+          "precision": null,
+          "recall": 0.0,
+          "support": 1
+        },
+        "graphics": {
+          "precision": null,
+          "recall": 0.0,
+          "support": 1
+        },
+        "performance": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "price_value": {
+          "precision": null,
+          "recall": 0.0,
+          "support": 2
+        },
+        "content_length": {
+          "precision": 0.0,
+          "recall": null,
+          "support": 0
+        },
+        "multiplayer": {
+          "precision": 1.0,
+          "recall": 0.091,
+          "support": 11
+        },
+        "difficulty": {
+          "precision": null,
+          "recall": 0.0,
+          "support": 2
+        },
+        "monetization": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3
+        },
+        "developer_support": {
+          "precision": null,
+          "recall": 0.0,
+          "support": 3
+        }
+      }
+    },
+    "keyword_baseline_v2": {
+      "n_compared": 50,
+      "label_sources": {
+        "ai_assisted": 50
+      },
+      "true_sentiment_counts": {
+        "positive": 24,
+        "negative": 7,
+        "mixed": 19
+      },
+      "sentiment_accuracy": 0.58,
+      "sentiment_coverage": 0.5,
+      "polar_accuracy": 0.68,
+      "sentiment_confusion": {
+        "positive": {
+          "positive": 16,
+          "negative": 0,
+          "mixed": 8
+        },
+        "negative": {
+          "positive": 1,
+          "negative": 1,
+          "mixed": 5
+        },
+        "mixed": {
+          "positive": 5,
+          "negative": 2,
+          "mixed": 12
+        }
+      },
+      "n_disagreements": 21,
+      "disagreements": [
+        {
+          "recommendation_id": "237321055",
+          "true": "positive",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237283524",
+          "true": "positive",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237415714",
+          "true": "mixed",
+          "pred": "positive"
+        },
+        {
+          "recommendation_id": "237414689",
+          "true": "negative",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237334962",
+          "true": "mixed",
+          "pred": "negative"
+        },
+        {
+          "recommendation_id": "237269528",
+          "true": "positive",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237281066",
+          "true": "negative",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237420220",
+          "true": "negative",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237367072",
+          "true": "mixed",
+          "pred": "positive"
+        },
+        {
+          "recommendation_id": "237290550",
+          "true": "positive",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237306520",
+          "true": "negative",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237366316",
+          "true": "mixed",
+          "pred": "positive"
+        },
+        {
+          "recommendation_id": "237319476",
+          "true": "negative",
+          "pred": "positive"
+        },
+        {
+          "recommendation_id": "237319619",
+          "true": "positive",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237351129",
+          "true": "mixed",
+          "pred": "positive"
+        },
+        {
+          "recommendation_id": "237304858",
+          "true": "positive",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237389691",
+          "true": "positive",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237381204",
+          "true": "mixed",
+          "pred": "positive"
+        },
+        {
+          "recommendation_id": "237427443",
+          "true": "positive",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237336605",
+          "true": "negative",
+          "pred": "mixed"
+        },
+        {
+          "recommendation_id": "237439294",
+          "true": "mixed",
+          "pred": "negative"
+        }
+      ],
+      "themes": {
+        "praise": {
+          "precision": 0.375,
+          "recall": 0.25,
+          "support": 24
+        },
+        "complaints": {
+          "precision": 0.75,
+          "recall": 0.3,
+          "support": 20
+        },
+        "mentions": {
+          "precision": 0.64,
+          "recall": 0.381,
+          "support": 42
+        }
+      },
+      "per_theme": {
+        "gameplay": {
+          "precision": null,
+          "recall": 0.0,
+          "support": 19
+        },
+        "story": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1
+        },
+        "graphics": {
+          "precision": null,
+          "recall": 0.0,
+          "support": 1
+        },
+        "performance": {
+          "precision": 0.333,
+          "recall": 0.5,
+          "support": 2
+        },
+        "price_value": {
+          "precision": 0.333,
+          "recall": 0.5,
+          "support": 2
+        },
+        "content_length": {
+          "precision": 0.0,
+          "recall": null,
+          "support": 0
+        },
+        "multiplayer": {
+          "precision": 0.75,
+          "recall": 0.545,
+          "support": 11
+        },
+        "difficulty": {
+          "precision": null,
+          "recall": 0.0,
+          "support": 2
+        },
+        "monetization": {
+          "precision": 0.333,
+          "recall": 0.333,
+          "support": 3
+        },
+        "developer_support": {
+          "precision": 0.5,
+          "recall": 0.667,
+          "support": 3
+        }
+      }
+    }
+  },
+  "manual_file": "data/manual/440_ai_assisted_reference_50.csv"
+}

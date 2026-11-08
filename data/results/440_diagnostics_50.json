@@ -1,0 +1,716 @@
+{
+  "n_reviews": 50,
+  "reference_label_sources": {
+    "ai_assisted": 50
+  },
+  "is_all_human_verified": false,
+  "metrics": {
+    "v1": {
+      "positive": {
+        "support": 24,
+        "precision": 0.5625,
+        "recall": 0.375,
+        "f1": 0.45
+      },
+      "negative": {
+        "support": 7,
+        "precision": 1.0,
+        "recall": 0.14285714285714285,
+        "f1": 0.25
+      },
+      "mixed": {
+        "support": 19,
+        "precision": 0.36363636363636365,
+        "recall": 0.631578947368421,
+        "f1": 0.46153846153846156
+      },
+      "macro_f1": 0.3871794871794872,
+      "accuracy": 0.44
+    },
+    "v2": {
+      "positive": {
+        "support": 24,
+        "precision": 0.7272727272727273,
+        "recall": 0.6666666666666666,
+        "f1": 0.6956521739130435
+      },
+      "negative": {
+        "support": 7,
+        "precision": 0.3333333333333333,
+        "recall": 0.14285714285714285,
+        "f1": 0.2
+      },
+      "mixed": {
+        "support": 19,
+        "precision": 0.48,
+        "recall": 0.631578947368421,
+        "f1": 0.5454545454545454
+      },
+      "macro_f1": 0.48036890645586294,
+      "accuracy": 0.58
+    }
+  },
+  "paired": {
+    "both_correct": 21,
+    "only_v1_correct": 1,
+    "only_v2_correct": 8,
+    "neither_correct": 20,
+    "v2_minus_v1_accuracy": 0.14,
+    "accuracy_delta_bootstrap_95pct_ci": [
+      0.04,
+      0.26
+    ],
+    "mcnemar_exact_two_sided_p": 0.0390625,
+    "bootstrap_seed": 42,
+    "bootstrap_iterations": 10000
+  },
+  "slices": {
+    "length_bucket": {
+      "long": {
+        "n": 25,
+        "metrics": {
+          "v1": {
+            "positive": {
+              "support": 11,
+              "precision": 0.5,
+              "recall": 0.5454545454545454,
+              "f1": 0.5217391304347826
+            },
+            "negative": {
+              "support": 2,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "mixed": {
+              "support": 12,
+              "precision": 0.46153846153846156,
+              "recall": 0.5,
+              "f1": 0.48
+            },
+            "macro_f1": 0.3339130434782609,
+            "accuracy": 0.48
+          },
+          "v2": {
+            "positive": {
+              "support": 11,
+              "precision": 0.6428571428571429,
+              "recall": 0.8181818181818182,
+              "f1": 0.72
+            },
+            "negative": {
+              "support": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "mixed": {
+              "support": 12,
+              "precision": 0.6666666666666666,
+              "recall": 0.5,
+              "f1": 0.5714285714285714
+            },
+            "macro_f1": 0.43047619047619046,
+            "accuracy": 0.6
+          }
+        }
+      },
+      "short_or_median": {
+        "n": 25,
+        "metrics": {
+          "v1": {
+            "positive": {
+              "support": 13,
+              "precision": 0.75,
+              "recall": 0.23076923076923078,
+              "f1": 0.35294117647058826
+            },
+            "negative": {
+              "support": 5,
+              "precision": 1.0,
+              "recall": 0.2,
+              "f1": 0.3333333333333333
+            },
+            "mixed": {
+              "support": 7,
+              "precision": 0.3,
+              "recall": 0.8571428571428571,
+              "f1": 0.4444444444444444
+            },
+            "macro_f1": 0.3769063180827887,
+            "accuracy": 0.4
+          },
+          "v2": {
+            "positive": {
+              "support": 13,
+              "precision": 0.875,
+              "recall": 0.5384615384615384,
+              "f1": 0.6666666666666666
+            },
+            "negative": {
+              "support": 5,
+              "precision": 1.0,
+              "recall": 0.2,
+              "f1": 0.3333333333333333
+            },
+            "mixed": {
+              "support": 7,
+              "precision": 0.375,
+              "recall": 0.8571428571428571,
+              "f1": 0.5217391304347826
+            },
+            "macro_f1": 0.5072463768115941,
+            "accuracy": 0.56
+          }
+        }
+      }
+    },
+    "vote_bucket": {
+      "thumbs_down": {
+        "n": 8,
+        "metrics": {
+          "v1": {
+            "positive": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0
+            },
+            "negative": {
+              "support": 6,
+              "precision": 1.0,
+              "recall": 0.16666666666666666,
+              "f1": 0.2857142857142857
+            },
+            "mixed": {
+              "support": 2,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "macro_f1": 0.09523809523809523,
+            "accuracy": 0.125
+          },
+          "v2": {
+            "positive": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0
+            },
+            "negative": {
+              "support": 6,
+              "precision": 0.5,
+              "recall": 0.16666666666666666,
+              "f1": 0.25
+            },
+            "mixed": {
+              "support": 2,
+              "precision": 0.2,
+              "recall": 0.5,
+              "f1": 0.2857142857142857
+            },
+            "macro_f1": 0.17857142857142858,
+            "accuracy": 0.25
+          }
+        }
+      },
+      "thumbs_up": {
+        "n": 42,
+        "metrics": {
+          "v1": {
+            "positive": {
+              "support": 24,
+              "precision": 0.6428571428571429,
+              "recall": 0.375,
+              "f1": 0.47368421052631576
+            },
+            "negative": {
+              "support": 1,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "mixed": {
+              "support": 17,
+              "precision": 0.42857142857142855,
+              "recall": 0.7058823529411765,
+              "f1": 0.5333333333333333
+            },
+            "macro_f1": 0.33567251461988307,
+            "accuracy": 0.5
+          },
+          "v2": {
+            "positive": {
+              "support": 24,
+              "precision": 0.7619047619047619,
+              "recall": 0.6666666666666666,
+              "f1": 0.7111111111111111
+            },
+            "negative": {
+              "support": 1,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "mixed": {
+              "support": 17,
+              "precision": 0.55,
+              "recall": 0.6470588235294118,
+              "f1": 0.5945945945945946
+            },
+            "macro_f1": 0.4352352352352353,
+            "accuracy": 0.6428571428571429
+          }
+        }
+      }
+    },
+    "sentiment": {
+      "mixed": {
+        "n": 19,
+        "metrics": {
+          "v1": {
+            "positive": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0
+            },
+            "negative": {
+              "support": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "mixed": {
+              "support": 19,
+              "precision": 1.0,
+              "recall": 0.631578947368421,
+              "f1": 0.7741935483870968
+            },
+            "macro_f1": 0.25806451612903225,
+            "accuracy": 0.631578947368421
+          },
+          "v2": {
+            "positive": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0
+            },
+            "negative": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0
+            },
+            "mixed": {
+              "support": 19,
+              "precision": 1.0,
+              "recall": 0.631578947368421,
+              "f1": 0.7741935483870968
+            },
+            "macro_f1": 0.25806451612903225,
+            "accuracy": 0.631578947368421
+          }
+        }
+      },
+      "negative": {
+        "n": 7,
+        "metrics": {
+          "v1": {
+            "positive": {
+              "support": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "negative": {
+              "support": 7,
+              "precision": 1.0,
+              "recall": 0.14285714285714285,
+              "f1": 0.25
+            },
+            "mixed": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0
+            },
+            "macro_f1": 0.08333333333333333,
+            "accuracy": 0.14285714285714285
+          },
+          "v2": {
+            "positive": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0
+            },
+            "negative": {
+              "support": 7,
+              "precision": 1.0,
+              "recall": 0.14285714285714285,
+              "f1": 0.25
+            },
+            "mixed": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0
+            },
+            "macro_f1": 0.08333333333333333,
+            "accuracy": 0.14285714285714285
+          }
+        }
+      },
+      "positive": {
+        "n": 24,
+        "metrics": {
+          "v1": {
+            "positive": {
+              "support": 24,
+              "precision": 1.0,
+              "recall": 0.375,
+              "f1": 0.5454545454545454
+            },
+            "negative": {
+              "support": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "mixed": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0
+            },
+            "macro_f1": 0.1818181818181818,
+            "accuracy": 0.375
+          },
+          "v2": {
+            "positive": {
+              "support": 24,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8
+            },
+            "negative": {
+              "support": 0,
+              "precision": null,
+              "recall": null,
+              "f1": null
+            },
+            "mixed": {
+              "support": 0,
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0
+            },
+            "macro_f1": 0.26666666666666666,
+            "accuracy": 0.6666666666666666
+          }
+        }
+      }
+    }
+  },
+  "median_review_length_chars": 42.5,
+  "disagreements": [
+    {
+      "recommendation_id": "237433493",
+      "reference": "positive",
+      "v1_prediction": "mixed",
+      "v2_prediction": "positive",
+      "v1_correct": false,
+      "v2_correct": true,
+      "label_source": "ai_assisted",
+      "review_text": "the best team shooter of all time 10/10"
+    },
+    {
+      "recommendation_id": "237403121",
+      "reference": "positive",
+      "v1_prediction": "mixed",
+      "v2_prediction": "positive",
+      "v1_correct": false,
+      "v2_correct": true,
+      "label_source": "ai_assisted",
+      "review_text": "yeah its pretty cool"
+    },
+    {
+      "recommendation_id": "237313984",
+      "reference": "positive",
+      "v1_prediction": "mixed",
+      "v2_prediction": "positive",
+      "v1_correct": false,
+      "v2_correct": true,
+      "label_source": "ai_assisted",
+      "review_text": "team fartress 2 is peak"
+    },
+    {
+      "recommendation_id": "237321055",
+      "reference": "positive",
+      "v1_prediction": "mixed",
+      "v2_prediction": "mixed",
+      "v1_correct": false,
+      "v2_correct": false,
+      "label_source": "ai_assisted",
+      "review_text": "Based Asf Game BTW"
+    },
+    {
+      "recommendation_id": "237454370",
+      "reference": "positive",
+      "v1_prediction": "mixed",
+      "v2_prediction": "positive",
+      "v1_correct": false,
+      "v2_correct": true,
+      "label_source": "ai_assisted",
+      "review_text": "I could not wait so I gave in and downloaded to play rock, paper, scissors and honestly it was the best time of my life HIGHLY RECOMMEND 10/10 BEST RPS GAME I HAVE EVER PLAYED"
+    },
+    {
+      "recommendation_id": "237283524",
+      "reference": "positive",
+      "v1_prediction": "mixed",
+      "v2_prediction": "mixed",
+      "v1_correct": false,
+      "v2_correct": false,
+      "label_source": "ai_assisted",
+      "review_text": "funny game"
+    },
+    {
+      "recommendation_id": "237415714",
+      "reference": "mixed",
+      "v1_prediction": "mixed",
+      "v2_prediction": "positive",
+      "v1_correct": true,
+      "v2_correct": false,
+      "label_source": "ai_assisted",
+      "review_text": "peak but valve hates it or smth"
+    },
+    {
+      "recommendation_id": "237414689",
+      "reference": "negative",
+      "v1_prediction": "mixed",
+      "v2_prediction": "mixed",
+      "v1_correct": false,
+      "v2_correct": false,
+      "label_source": "ai_assisted",
+      "review_text": "cant sex the sniper 0 stars"
+    },
+    {
+      "recommendation_id": "237334962",
+      "reference": "mixed",
+      "v1_prediction": "positive",
+      "v2_prediction": "negative",
+      "v1_correct": false,
+      "v2_correct": false,
+      "label_source": "ai_assisted",
+      "review_text": "NICE STILL LAGGY AND SOME CHEATERS/HACKERS BUT OTHER THEN THAT ITS GREAT BETTER THEN THE MODERN VERSIONS AKA PAY TO WIN"
+    },
+    {
+      "recommendation_id": "237269528",
+      "reference": "positive",
+      "v1_prediction": "mixed",
+      "v2_prediction": "mixed",
+      "v1_correct": false,
+      "v2_correct": false,
+      "label_source": "ai_assisted",
+      "review_text": "Juegazo atemporal, nunca envejece"
+    },
+    {
+      "recommendation_id": "237281066",
+      "reference": "negative",
+      "v1_prediction": "mixed",
+      "v2_prediction": "mixed",
+      "v1_correct": false,
+      "v2_correct": false,
+      "label_source": "ai_assisted",
+      "review_text": "random crits want me to commit war crimes"
+    },
+    {
+      "recommendation_id": "237420220",
+      "reference": "negative",
+      "v1_prediction": "mixed",
+      "v2_prediction": "mixed",
+      "v1_correct": false,
+      "v2_correct": false,
+      "label_source": "ai_assisted",
+      "review_text": "Ts is so ass when i played it i get bombarded by 40 \u2665\u2665\u2665\u2665\u2665\u2665\u2665 \u2665\u2665\u2665\u2665\u2665\u2665\u2665 screaming racial slurs and etc \u2665\u2665\u2665\u2665 this game...."
+    },
+    {
+      "recommendation_id": "237367072",
+      "reference": "mixed",
+      "v1_prediction": "positive",
+      "v2_prediction": "positive",
+      "v1_correct": false,
+      "v2_correct": false,
+      "label_source": "ai_assisted",
+      "review_text": "fun to kinda turn you're brain off for a bit tho wish the fanbase was a bit better :)"
+    },
+    {
+      "recommendation_id": "237290550",
+      "reference": "positive",
+      "v1_prediction": "mixed",
+      "v2_prediction": "mixed",
+      "v1_correct": false,
+      "v2_correct": false,
+      "label_source": "ai_assisted",
+      "review_text": "i really like this gamee"
+    },
+    {
+      "recommendation_id": "237422927",
+      "reference": "positive",
+      "v1_prediction": "mixed",
+      "v2_prediction": "positive",
+      "v1_correct": false,
+      "v2_correct": true,
+      "label_source": "ai_assisted",
+      "review_text": "This is the best thing! It is best thing!"
+    },
+    {
+      "recommendation_id": "237413083",
+      "reference": "positive",
+      "v1_prediction": "mixed",
+      "v2_prediction": "positive",
+      "v1_correct": false,
+      "v2_correct": true,
+      "label_source": "ai_assisted",
+      "review_text": "Team Fortress 2: Where Children Learn About Economics\r\n\r\nSupply and demand, inflation, market speculation, trading, and the harsh reality of capitalism \u2014 all disguised as a hat simulator.\r\n\r\n10/10. Would lose my life savings in unusual hats again."
+    },
+    {
+      "recommendation_id": "237306520",
+      "reference": "negative",
+      "v1_prediction": "mixed",
+      "v2_prediction": "mixed",
+      "v1_correct": false,
+      "v2_correct": false,
+      "label_source": "ai_assisted",
+      "review_text": "\u0412 \u0438\u0433\u0440\u0435 \u043f\u043e\u043b\u043d\u043e \u0447\u0438\u0442\u0435\u0440\u043e\u0432."
+    },
+    {
+      "recommendation_id": "237366316",
+      "reference": "mixed",
+      "v1_prediction": "positive",
+      "v2_prediction": "positive",
+      "v1_correct": false,
+      "v2_correct": false,
+      "label_source": "ai_assisted",
+      "review_text": "The Concept of this game can be really fun most of the time you play it, but it got a lot of major issues.\nSay, the toxic community, problems with VSH community, and overall communicating can be very rough sometimes.\nStill a pretty fun game with funny people and good Comics I definitely recommend you giving it a shot.\nOh and don't forget to not get addicted to buying hats!"
+    },
+    {
+      "recommendation_id": "237319476",
+      "reference": "negative",
+      "v1_prediction": "mixed",
+      "v2_prediction": "positive",
+      "v1_correct": false,
+      "v2_correct": false,
+      "label_source": "ai_assisted",
+      "review_text": "Check how long I played this game, today a hacker used my account bought a \u2665\u2665\u2665\u2665\u2665\u2665 item on highest price. \n\nAfter report to steam support, they can tell me just \" check the logging in devices, change password and no refund for buying the items (I got hacked).\n\nDamn it !!!"
+    },
+    {
+      "recommendation_id": "237319619",
+      "reference": "positive",
+      "v1_prediction": "mixed",
+      "v2_prediction": "mixed",
+      "v1_correct": false,
+      "v2_correct": false,
+      "label_source": "ai_assisted",
+      "review_text": "\u0445\u043e\u0440\u043e\u0448\u0430\u044f \u0438\u0433\u0440\u0430. \u043e\u0447\u0435\u043d\u044c \u0434\u043e\u0431\u0440\u043e\u0435 \u043a\u0430\u043c\u044c\u044e\u043d\u0438\u0442\u0438. \u0438\u043d\u0442\u0435\u0440\u0435\u0441\u043d\u044b\u0439 \u0440\u0435\u0436\u0438\u043c \u043f\u0432\u0435 \u0442\u043e\u043b\u044c\u043a\u043e \u0432 \u043d\u0435\u0433\u043e \u0438\u0433\u0440\u0430\u044e"
+    },
+    {
+      "recommendation_id": "237342213",
+      "reference": "mixed",
+      "v1_prediction": "positive",
+      "v2_prediction": "mixed",
+      "v1_correct": false,
+      "v2_correct": true,
+      "label_source": "ai_assisted",
+      "review_text": "Trash community, great game."
+    },
+    {
+      "recommendation_id": "237351129",
+      "reference": "mixed",
+      "v1_prediction": "positive",
+      "v2_prediction": "positive",
+      "v1_correct": false,
+      "v2_correct": false,
+      "label_source": "ai_assisted",
+      "review_text": "honestly a great game\ni wasted my life savings on im game item"
+    },
+    {
+      "recommendation_id": "237304858",
+      "reference": "positive",
+      "v1_prediction": "mixed",
+      "v2_prediction": "mixed",
+      "v1_correct": false,
+      "v2_correct": false,
+      "label_source": "ai_assisted",
+      "review_text": "absolutely lives up to the hype you just gotta get used to having 1 healer"
+    },
+    {
+      "recommendation_id": "237389691",
+      "reference": "positive",
+      "v1_prediction": "mixed",
+      "v2_prediction": "mixed",
+      "v1_correct": false,
+      "v2_correct": false,
+      "label_source": "ai_assisted",
+      "review_text": "funnnnn :D"
+    },
+    {
+      "recommendation_id": "237381204",
+      "reference": "mixed",
+      "v1_prediction": "positive",
+      "v2_prediction": "positive",
+      "v1_correct": false,
+      "v2_correct": false,
+      "label_source": "ai_assisted",
+      "review_text": "The game has a lot of balancing issues, but it was really funny when that fat Russian guy said putis. Also, it's just an incredibly fun game."
+    },
+    {
+      "recommendation_id": "237427443",
+      "reference": "positive",
+      "v1_prediction": "mixed",
+      "v2_prediction": "mixed",
+      "v1_correct": false,
+      "v2_correct": false,
+      "label_source": "ai_assisted",
+      "review_text": "team fortress 2 is my game"
+    },
+    {
+      "recommendation_id": "237336605",
+      "reference": "negative",
+      "v1_prediction": "mixed",
+      "v2_prediction": "mixed",
+      "v1_correct": false,
+      "v2_correct": false,
+      "label_source": "ai_assisted",
+      "review_text": "it just is hard when BRANDnew"
+    },
+    {
+      "recommendation_id": "237439294",
+      "reference": "mixed",
+      "v1_prediction": "positive",
+      "v2_prediction": "negative",
+      "v1_correct": false,
+      "v2_correct": false,
+      "label_source": "ai_assisted",
+      "review_text": "A lot of my hours, and time hasn't been added to my total played, also having three accounts to get drops and playing on them over the early years was the real time sink too. \nAlmost twenty years of being around, and practically abandoned by Valve. If it weren't for the pos' buying bots and ruining the entire game for the community I would probably be playing the game still. \nBut as for now, I can't recommend the game, although I also can't disregard the fun I had on the game."
+    },
+    {
+      "recommendation_id": "237416862",
+      "reference": "positive",
+      "v1_prediction": "mixed",
+      "v2_prediction": "positive",
+      "v1_correct": false,
+      "v2_correct": true,
+      "label_source": "ai_assisted",
+      "review_text": "Its arguably one of the best shooters ever made and its free to play, what more do you need??"
+    }
+  ],
+  "interpretation_note": "Statistical intervals reflect sampling variability within this reference; they do NOT validate AI-assisted ground truth or sampling representativeness.",
+  "generated_at_utc": "2026-11-08T20:56:07.122058+00:00",
+  "reference_file": "data/manual/440_ai_assisted_reference_50.csv",
+  "reference_sha256": "64cb09b72e6abe645d6e4f8014182b51db938cf1bb85518cdf8d10bd5727b559",
+  "rules_sha256": "95eb897d5da80e54a4039171d34753fb530ada7011c64f9de497e5523f01de2a"
+}

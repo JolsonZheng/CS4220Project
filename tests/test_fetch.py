@@ -27,11 +27,11 @@ class FakeSession:
 
 
 def _page(ids, cursor):
-    return {"success": 1, "cursor": cursor, "reviews": [{"recommendationid": i} for i in ids]}
+    return {"cursor": cursor, "reviews": [{"recommendationid": i} for i in ids]}
 
 
 def test_build_params_bounds():
-    assert build_params()["num_per_page"] == 100
+    assert json.loads(build_params()["input_json"])["num_per_page"] == 100
     with pytest.raises(ValueError):
         build_params(num_per_page=101)
 
@@ -42,7 +42,8 @@ def test_retries_on_429_then_succeeds():
     page = fetch_page(440, session=s, sleep=sleeps.append, backoff_s=1.0)
     assert page["reviews"][0]["recommendationid"] == "1"
     assert sleeps == [1.0]
-    assert s.calls[0][0].endswith("/appreviews/440")
+    assert s.calls[0][0].endswith("/IUserReviewsService/GetAppReviews/v1/")
+    assert json.loads(s.calls[0][1]["input_json"])["appid"] == 440
 
 
 def test_gives_up_after_retries():
@@ -51,9 +52,9 @@ def test_gives_up_after_retries():
         fetch_page(440, session=s, sleep=lambda _: None, max_retries=2)
 
 
-def test_success_flag_checked():
-    s = FakeSession([FakeResponse(200, {"success": 2})])
-    with pytest.raises(SteamAPIError):
+def test_missing_reviews_checked():
+    s = FakeSession([FakeResponse(200, {"query_summary": {}})])
+    with pytest.raises(SteamAPIError, match="reviews list"):
         fetch_page(440, session=s)
 
 
@@ -65,7 +66,7 @@ def test_iter_pages_follows_cursor_and_stops_on_repeat():
     ])
     pages = list(iter_pages(440, max_reviews=100, session=s, sleep=lambda _: None))
     assert len(pages) == 3
-    assert [c[1]["cursor"] for c in s.calls] == ["*", "c1", "c2"]
+    assert [json.loads(c[1]["input_json"])["cursor"] for c in s.calls] == ["*", "c1", "c2"]
 
 
 def test_iter_pages_respects_max_reviews():
@@ -78,3 +79,41 @@ def test_save_pages(tmp_path):
     paths = save_pages(440, iter([_page(["1"], "c1")]), raw_dir=tmp_path)
     assert paths[0].name == "page_000.json"
     assert json.loads(paths[0].read_text())["reviews"][0]["recommendationid"] == "1"
+
+
+def test_non_json_retries_then_succeeds():
+    class NonJSONResponse:
+        status_code = 200
+        headers = {"Content-Type": "text/html"}
+
+        def json(self):
+            raise ValueError("invalid JSON")
+
+    sleeps = []
+    session = FakeSession([NonJSONResponse(), FakeResponse(200, _page(["1"], "done"))])
+    result = fetch_page(730, session=session, sleep=sleeps.append, backoff_s=1.0)
+    assert result["reviews"][0]["recommendationid"] == "1"
+    assert sleeps == [1.0]
+
+
+def test_non_json_reports_readable_error():
+    class NonJSONResponse:
+        status_code = 200
+        headers = {"Content-Type": "text/html"}
+
+        def json(self):
+            raise ValueError("invalid JSON")
+
+    session = FakeSession([NonJSONResponse()])
+    with pytest.raises(SteamAPIError, match="non-JSON response"):
+        fetch_page(730, session=session, max_retries=0)
+
+
+def test_new_api_params():
+    params = json.loads(build_params(appid=730, language="english", review_type="negative")["input_json"])
+    assert params == {"cursor": "*", "num_per_page": 100, "languages": ["english"],
+                      "filter": 1, "review_type": 2, "purchase_type": 1, "appid": 730}
+
+def test_new_api_no_success_key_needed():
+    s = FakeSession([FakeResponse(200, {"cursor": "next", "reviews": []})])
+    assert fetch_page(730, session=s)["reviews"] == []

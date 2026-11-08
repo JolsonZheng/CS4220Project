@@ -1,0 +1,17 @@
+{
+  "date_utc": "2026-11-08T21:11:46.523346+00:00",
+  "annotation_source": "ai_assisted",
+  "human_holdout": false,
+  "reason": "Only the user can validate and attribute personally reviewed labels as human",
+  "n": 50,
+  "thumbs_up": 48,
+  "thumbs_down": 2,
+  "overlap_dev": 0,
+  "overlap_first_ai_50": 0,
+  "analyze_py_sha256": "95eb897d5da80e54a4039171d34753fb530ada7011c64f9de497e5523f01de2a",
+  "labels_sha256": "a75b04225ba557d148ed6263f3cff2110950fb96d4e01dd2f22bd7415ef7c9ec",
+  "validation_problems": [
+    "50 row(s) not labelled by a person (label_source != 'human')"
+  ],
+  "evaluation_file": "data/results/440_ai_assisted_second_comparison_50.json"
+}

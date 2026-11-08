@@ -1,0 +1,62 @@
+recommendation_id,review_text,voted_up,sentiment,praise,complaints,label_source,notes
+237360031,"the game is held together by a cardboard cutout of a cow, and the community is cancer, but when that guy said ""pootis"", that was funny ♥♥♥♥.",TRUE,mixed,gameplay,multiplayer,human,Funny experience alongside criticism of community; overall thumbs-up
+237282132,is fun,TRUE,positive,gameplay,,human,Assistant interpreted review text; not human verified
+237435706,Fun,TRUE,positive,gameplay,,human,Assistant interpreted review text; not human verified
+237321207,naming my son Steam Achievement Manager,TRUE,mixed,,,human,Unrelated meme; sentiment not explicit; ambiguous
+237431751,gudder game,TRUE,positive,,,human,Typo likely means good game
+237343433,best game i ever played,TRUE,positive,,,human,Assistant interpreted review text; not human verified
+237354473,nice,TRUE,positive,,,human,Assistant interpreted review text; not human verified
+237333062,cool,TRUE,positive,,,human,Assistant interpreted review text; not human verified
+237335395,♥♥♥♥♥♥,TRUE,mixed,,,human,Censored text; sentiment unclear
+237403026,"This is the best game ever 
+also the scout is peak and the heavys a spyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",TRUE,positive,gameplay,,human,Strong praise mixed with joke
+237356609,????when do we get to ♥♥♥♥ the medic,TRUE,mixed,,,human,"Joke, no clear game evaluation"
+237332227,best game of all time,TRUE,positive,,,human,Assistant interpreted review text; not human verified
+237395068,">Enter TF2
+>Find a game
+>Either get absolutely ♥♥♥♥♥♥ by a spinbot or get dominated by a furry named ""DoctorSex:3"" with a pocket medic willing to suck them off while they're camping with a ♥♥♥♥♥♥♥ minigun
+>Leave
+
+I ♥♥♥♥♥♥♥ hate this game",TRUE,negative,,multiplayer;gameplay,human,Explicitly says hates game despite thumbs-up; spinbot complaint
+237342534,"Yeah, It's pretty cool I guess. It would be cooler if the MvM update came out sooner so I can gamble for another 1300 hours",TRUE,mixed,,developer_support;monetization,human,Mostly positive but criticizes delayed update and mentions gambling
+237401993,Pootis,TRUE,mixed,,,human,"Catchphrase alone, no clear explicit evaluation"
+237407615,gaming classic,TRUE,positive,,,human,Calls it classic
+237434184,2 fort,TRUE,mixed,,,human,Map name only; uncertain
+237430998,bad,FALSE,negative,,,human,Assistant interpreted review text; not human verified
+237280434,very good game and i had fun very optimized,TRUE,positive,gameplay;performance,,human,Assistant interpreted review text; not human verified
+237375744,tuff game,TRUE,positive,,,human,Slang approval
+237342450,топ,TRUE,positive,,,human,Russian slang for great
+237342574,pootis,TRUE,mixed,,,human,Catchphrase only
+237305154,valve please im BEGING give this game a proper update the last update (a proper one) was IN 2019!,TRUE,negative,,developer_support,human,Explicit unmet update request
+237331737,yes,TRUE,positive,,,human,Thumbs-up and yes; minimal evidence
+237380632,"It's A very addicting game, I especially LOVE the commmunity, The memes fan videos It's just great, not to mention the lasting power this silly FPS game from 2007 has. It's been a great 19 years and i'm wishing 19 more great years",TRUE,positive,gameplay;multiplayer;content_length,,human,Community and longevity
+237409250,greatest shooter game to last 20 years really big community and even on my bad laptop it runs really well its just a great game,TRUE,positive,gameplay;multiplayer;performance,,human,Assistant interpreted review text; not human verified
+237363684,игра жизни,TRUE,positive,,,human,Russian: game of a lifetime
+237391624,yeah pretty good ig the pyro's pretty good its alright,TRUE,positive,gameplay,,human,Assistant interpreted review text; not human verified
+237417273,its pretty cool.,TRUE,positive,,,human,Assistant interpreted review text; not human verified
+237327471,very good game,TRUE,positive,,,human,Assistant interpreted review text; not human verified
+237368190,"Very good and also very fun!
+
+
+ - Good job Valve!~",TRUE,positive,gameplay;developer_support,,human,Assistant interpreted review text; not human verified
+237322325,I'm good,FALSE,mixed,,,human,"Downvote with text I am good; negative recommendation, ambiguous textual sentiment"
+237317793,Its a really good game it just you will have to get used to the controls,TRUE,mixed,gameplay,difficulty,human,Enjoys game but says controls take adjustment
+237388781,"i suck
+but its fun playing as asbestos suit guy
+or irish black drunk guy",TRUE,positive,gameplay,,human,Assistant interpreted review text; not human verified
+237364602,good game with great performance even at max settings 👍,TRUE,positive,performance,,human,Assistant interpreted review text; not human verified
+237411383,spy,TRUE,mixed,,,human,Character name alone
+237358502,good,TRUE,positive,,,human,Assistant interpreted review text; not human verified
+237279820,Yes,TRUE,positive,,,human,Assistant interpreted review text; not human verified
+237336406,"hahahahaha, you are dead loser",TRUE,mixed,,,human,Taunt/quote unrelated to a game judgment
+237394352,"This is Team Fortess 2 or TF2 for short. A fast pace game that acts like it is popular even of nearly 20 years later. And it is. I played this game and it brought me laughter, happiness, etc. It really helped the mental side of me of how funny this game can be. Not sure about this? Play it for yourselves.",TRUE,positive,gameplay,,human,Assistant interpreted review text; not human verified
+237368185,Its so refeshing to play this game instead of that slop of roblox .,TRUE,positive,gameplay,,human,Assistant interpreted review text; not human verified
+237343540,goof f2p and market,TRUE,positive,price_value;monetization,,human,"Mention of free-to-play and marketplace, vague"
+237341859,"alright team, lets gaurd this fortress and 2 have fun.",TRUE,positive,gameplay,,human,Joke with endorsement
+237337000,#bestgameever,TRUE,positive,,,human,Assistant interpreted review text; not human verified
+237444382,super good aspecially if your bored and also funny sometimes so i recommend people to play tf2 its just so old but fun.,TRUE,positive,gameplay,,human,Assistant interpreted review text; not human verified
+237358826,good game,TRUE,positive,,,human,Assistant interpreted review text; not human verified
+237430775,i liked everything cause its peakkk,TRUE,positive,,,human,Assistant interpreted review text; not human verified
+237326961,tic  toc,TRUE,mixed,,,human,Meme lyric reference; no game evaluation
+237449307,"lost so much money, im now a furry, racist, gay, and my friends think im an incel im just an alpha",TRUE,mixed,,monetization,human,Joking about financial/social costs; no clear evaluative intent
+237434867,yes,TRUE,positive,,,human,Thumbs-up and yes; minimal evidence

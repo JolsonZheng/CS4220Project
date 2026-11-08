@@ -1,0 +1,197 @@
+{
+  "appids": [
+    440,
+    730
+  ],
+  "games": {
+    "440": {
+      "review_statistics": {
+        "n_reviews": 200,
+        "pct_positive": 92.5,
+        "median_playtime_at_review_h": 62.55499999999999,
+        "median_review_length": 25,
+        "first_review": "2026-10-09T09:01:47+00:00",
+        "last_review": "2026-10-11T14:04:47+00:00"
+      },
+      "methods": {
+        "v1": {
+          "predicted_sentiment": {
+            "positive": 57,
+            "negative": 6,
+            "mixed": 137
+          },
+          "sentiment_coverage": 0.315,
+          "theme_coverage": 0.105,
+          "top_praise": {
+            "performance": 5,
+            "difficulty": 3,
+            "content_length": 1,
+            "developer_support": 1,
+            "gameplay": 1,
+            "monetization": 1,
+            "multiplayer": 1
+          },
+          "top_complaints": {
+            "bugs": 1
+          },
+          "theme_mentions": {
+            "content_length": 7,
+            "difficulty": 5,
+            "performance": 5,
+            "developer_support": 2,
+            "multiplayer": 2,
+            "bugs": 1,
+            "gameplay": 1,
+            "monetization": 1,
+            "price_value": 1
+          },
+          "agreement_with_steam": {
+            "n_reviews": 200,
+            "n_label_errors": 0,
+            "n_mixed": 137,
+            "polar_agreement": 0.889
+          }
+        },
+        "v2": {
+          "predicted_sentiment": {
+            "positive": 90,
+            "negative": 16,
+            "mixed": 94
+          },
+          "sentiment_coverage": 0.53,
+          "theme_coverage": 0.25,
+          "top_praise": {
+            "multiplayer": 7,
+            "performance": 7,
+            "developer_support": 6,
+            "price_value": 5,
+            "monetization": 4,
+            "difficulty": 3,
+            "content_length": 2,
+            "gameplay": 2,
+            "story": 2
+          },
+          "top_complaints": {
+            "multiplayer": 7,
+            "developer_support": 4,
+            "content_length": 3,
+            "bugs": 1,
+            "difficulty": 1,
+            "gameplay": 1,
+            "graphics": 1,
+            "performance": 1
+          },
+          "theme_mentions": {
+            "multiplayer": 17,
+            "developer_support": 13,
+            "performance": 8,
+            "content_length": 7,
+            "price_value": 7,
+            "difficulty": 5,
+            "gameplay": 4,
+            "monetization": 4,
+            "story": 3,
+            "bugs": 1,
+            "graphics": 1
+          },
+          "agreement_with_steam": {
+            "n_reviews": 200,
+            "n_label_errors": 0,
+            "n_mixed": 94,
+            "polar_agreement": 0.896
+          }
+        }
+      }
+    },
+    "730": {
+      "review_statistics": {
+        "n_reviews": 200,
+        "pct_positive": 88.5,
+        "median_playtime_at_review_h": 610.9549999999999,
+        "median_review_length": 26,
+        "first_review": "2026-11-08T18:25:48+00:00",
+        "last_review": "2026-11-08T23:01:07+00:00"
+      },
+      "methods": {
+        "v1": {
+          "predicted_sentiment": {
+            "positive": 33,
+            "negative": 1,
+            "mixed": 166
+          },
+          "sentiment_coverage": 0.17,
+          "theme_coverage": 0.08,
+          "top_praise": {
+            "bugs": 1,
+            "content_length": 1,
+            "multiplayer": 1,
+            "price_value": 1
+          },
+          "top_complaints": {},
+          "theme_mentions": {
+            "content_length": 5,
+            "price_value": 4,
+            "gameplay": 3,
+            "multiplayer": 3,
+            "bugs": 2,
+            "story": 2,
+            "difficulty": 1
+          },
+          "agreement_with_steam": {
+            "n_reviews": 200,
+            "n_label_errors": 0,
+            "n_mixed": 166,
+            "polar_agreement": 0.882
+          }
+        },
+        "v2": {
+          "predicted_sentiment": {
+            "positive": 70,
+            "negative": 10,
+            "mixed": 120
+          },
+          "sentiment_coverage": 0.4,
+          "theme_coverage": 0.225,
+          "top_praise": {
+            "multiplayer": 4,
+            "content_length": 2,
+            "developer_support": 2,
+            "gameplay": 2,
+            "audio": 1,
+            "difficulty": 1
+          },
+          "top_complaints": {
+            "multiplayer": 11,
+            "price_value": 2,
+            "bugs": 1,
+            "developer_support": 1
+          },
+          "theme_mentions": {
+            "multiplayer": 26,
+            "difficulty": 6,
+            "gameplay": 6,
+            "content_length": 5,
+            "developer_support": 5,
+            "price_value": 5,
+            "bugs": 2,
+            "story": 2,
+            "audio": 1
+          },
+          "agreement_with_steam": {
+            "n_reviews": 200,
+            "n_label_errors": 0,
+            "n_mixed": 120,
+            "polar_agreement": 0.938
+          }
+        }
+      }
+    }
+  },
+  "second_minus_first": {
+    "steam_recommendation_percentage_points": -4.0,
+    "median_playtime_at_review_hours": 548.4,
+    "median_review_length_characters": 1,
+    "sample_review_count": 0
+  },
+  "limitations": "These are saved convenience samples, which can differ in size and date range. Keyword sentiment is a prediction; Steam thumbs-up is a separate author signal. Cross-game sentiment accuracy requires reference labels for each game."
+}

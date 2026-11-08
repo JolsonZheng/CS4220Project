@@ -1,0 +1,19 @@
+{
+  "created_at_utc": "2026-11-08T20:52:44.142786+00:00",
+  "reference_type": "AI-assisted provisional reference (not human annotations; not independent human holdout)",
+  "reference_file": "data/manual/440_ai_assisted_reference_50.csv",
+  "reference_sha256": "64cb09b72e6abe645d6e4f8014182b51db938cf1bb85518cdf8d10bd5727b559",
+  "rules_sha256": "95eb897d5da80e54a4039171d34753fb530ada7011c64f9de497e5523f01de2a",
+  "n_reviews": 50,
+  "n_overlap_dev": 0,
+  "thumbs_up": 42,
+  "thumbs_down": 8,
+  "human_holdout_valid": false,
+  "human_holdout_problems": [
+    "50 row(s) not labelled by a person (label_source != 'human')"
+  ],
+  "evaluation_file": "data/results/440_ai_assisted_comparison_50.json",
+  "error_file": "data/results/440_ai_assisted_errors_50.csv",
+  "error_rows": 38,
+  "notes": "This data is preliminary. Review and label a fresh/blank set yourself for a human holdout and freeze it before tuning any rules."
+}
