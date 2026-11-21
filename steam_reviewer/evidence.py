@@ -1,0 +1,105 @@
+"""Checkpoint 5: evidence manifest tying each committed artifact to a commit hash.
+
+The report's Supporting Evidence table names files under ``data/`` and asks the reader
+to confirm they exist at the Submission Commit. This module writes
+``data/results/evidence_manifest.json`` with, for every artifact: whether it exists,
+its sha256, size, the last commit that touched it, and whether it has uncommitted
+changes. Run it after the final commit and copy the hashes into the report.
+
+    python -m steam_reviewer.evidence
+    python -m steam_reviewer.evidence data/results/440_holdout_first.json data/raw/730
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import subprocess
+from datetime import datetime, timezone
+from pathlib import Path
+
+DEFAULT_ARTIFACTS = (
+    "data/manual/440_manual_verified_second_50.csv",
+    "data/results/440_holdout_first.json",
+    "data/results/440_holdout_errors.csv",
+    "data/results/440_vs_730_comparison.json",
+    "data/results/440_trends_d.json",
+    "data/raw/440",
+    "data/raw/730",
+)
+OUT = Path("data/results/evidence_manifest.json")
+
+
+def _git(args, cwd) -> str | None:
+    try:
+        done = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True,
+                              timeout=20, check=False)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return done.stdout.strip() if done.returncode == 0 else None
+
+
+def _files(path: Path) -> list[Path]:
+    if path.is_dir():
+        return sorted(p for p in path.rglob("*") if p.is_file())
+    return [path] if path.is_file() else []
+
+
+def describe(path: str, root: Path = Path(".")) -> dict:
+    target = root / path
+    files = _files(target)
+    entry = {"path": path, "exists": bool(files), "n_files": len(files)}
+    if not files:
+        return entry
+    digest = hashlib.sha256()
+    size = 0
+    for f in files:
+        data = f.read_bytes()
+        size += len(data)
+        digest.update(f.relative_to(root).as_posix().encode("utf-8") + b"\0" + data)
+    entry["sha256"] = digest.hexdigest()
+    entry["bytes"] = size
+    last = _git(["log", "-1", "--format=%H %cI", "--", path], root)
+    if last:
+        commit, date = last.split(" ", 1)
+        entry["last_commit"], entry["last_commit_date"] = commit, date
+    else:
+        entry["last_commit"] = None
+    status = _git(["status", "--porcelain", "--", path], root)
+    entry["uncommitted_changes"] = bool(status) if status is not None else None
+    return entry
+
+
+def build_manifest(paths=DEFAULT_ARTIFACTS, root: Path = Path(".")) -> dict:
+    entries = [describe(p, root) for p in paths]
+    problems = [f"{e['path']}: missing" for e in entries if not e["exists"]]
+    problems += [f"{e['path']}: not committed" for e in entries
+                 if e["exists"] and not e.get("last_commit")]
+    problems += [f"{e['path']}: has uncommitted changes" for e in entries
+                 if e.get("uncommitted_changes")]
+    return {
+        "created_at": datetime.now(timezone.utc).isoformat(),
+        "head": _git(["rev-parse", "HEAD"], root),
+        "artifacts": entries,
+        "ok": not problems,
+        "problems": problems,
+    }
+
+
+def main(argv=None) -> None:
+    ap = argparse.ArgumentParser(description="Record sha256 and commit for each evidence artifact.")
+    ap.add_argument("paths", nargs="*", help="artifacts (files or directories); default: CP4/CP5 evidence")
+    ap.add_argument("--out", type=Path, default=OUT)
+    args = ap.parse_args(argv)
+    manifest = build_manifest(args.paths or DEFAULT_ARTIFACTS)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(manifest, indent=2))
+    print(f"Saved {args.out}")
+    if not manifest["ok"]:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

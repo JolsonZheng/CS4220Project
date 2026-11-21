@@ -112,7 +112,7 @@ LABEL_COLUMNS = [
     'summary', 'label_error', 'label_method', 'themes',
 ]
 
-METHODS = ('v1', 'v2')
+METHODS = ('v1', 'v2', 'v3')
 
 
 def _contains(text: str, term: str) -> bool:
@@ -256,12 +256,125 @@ def label_review_v2(review_id: str, text: str) -> dict:
     }
 
 
+# ---------------------------------------------------------------------------
+# keyword_baseline_v3 (Checkpoint 5): complaint recall
+#  v2 found 0% of the complaint themes on the Checkpoint 4 verified set. The misses
+#  were complaints with no conventional negative adjective: update requests
+#  ("would be cooler if the update came out sooner", "give this game a proper
+#  update"), adjustment costs ("you will have to get used to the controls"), losses
+#  ("lost so much money") and insults aimed at the community ("community is
+#  cancer"). v3 = v2 + those cues. v1 and v2 are left untouched so the frozen
+#  Checkpoint 4 result stays reproducible; compare v3 with ``holdout --mode rerun``
+#  only after the disagreement categories have been confirmed by a person.
+# ---------------------------------------------------------------------------
+
+KEYWORDS_V3 = {
+    **KEYWORDS_V2,
+    'multiplayer': KEYWORDS_V2['multiplayer'] + ('spinbot', 'spinbots', 'aimbot', 'aimbots'),
+    'monetization': KEYWORDS_V2['monetization'] + ('gamble', 'gambling', 'case', 'cases', 'skins'),
+    'developer_support': KEYWORDS_V2['developer_support'] + ('anti-cheat', 'anticheat', 'vac'),
+    'difficulty': KEYWORDS_V2['difficulty'] + ('get used to', 'hard to learn', 'steep'),
+}
+
+# v2 clause boundaries plus "just" / "except" / "only problem", which introduce the
+# complaint half of reviews such as "really good game it just you will have to ...".
+_CLAUSE_SPLIT_V3 = re.compile(
+    r'[.!?;:\n]+|,|\bbut\b|\bhowever\b|\bthough\b|\bjust\b|\bexcept\b'
+    r'|\bonly\s+(?:problem|issue|thing)\b'
+)
+
+NEGATIVE_V3_EXTRA = (
+    'cancer', 'cancerous', 'spinbot', 'spinbots', 'aimbot', 'aimbots', 'dying',
+    'outdated', 'unfair', 'stale', 'ruined', 'ruins', 'scam', 'rigged', 'hacker',
+    'cheater', 'griefers', 'smurfs', 'smurf',
+)
+
+# Each pattern marks a clause as an (implicit) complaint.
+_IMPLICIT_COMPLAINTS = (
+    # wishes and requests: "would be cooler if", "i wish", "please fix", "needs an update"
+    re.compile(r"\b(?:would\s+be\s+(?:better|cooler|nicer|great)\s+if|i\s+wish|if\s+only"
+               r"|please\s+(?:fix|update|add|do\s+something)|needs?\s+(?:a\s+|an\s+)?(?:fix|update|rework)"
+               r"|came\s+out\s+sooner|give\s+(?:this|the|us)\s+(?:game\s+)?(?:a\s+)?(?:proper|real|new)?\s*update"
+               r"|last\s+(?:proper\s+|real\s+)?update)\b"),
+    # adjustment costs: "you will have to get used to", "takes a while to learn"
+    re.compile(r"\b(?:get\s+used\s+to|takes?\s+(?:a\s+while|forever|time)\s+to\s+(?:learn|get))\b"),
+    # losses: "lost so much money", "lost all my hours"
+    re.compile(r"\blost\s+(?:so\s+much\s+|all\s+(?:my\s+)?|a\s+lot\s+of\s+|my\s+)?(?:money|cash|savings|hours|life)\b"),
+)
+
+
+def clause_score_v3(clause: str) -> int:
+    """v2 clause score plus the complaint cues above (each cue counts -1)."""
+    score = clause_score(clause) + _term_polarity(clause, NEGATIVE_V3_EXTRA, -1)
+    score -= sum(1 for pattern in _IMPLICIT_COMPLAINTS if pattern.search(clause))
+    return score
+
+
+def label_review_v3(review_id: str, text: str) -> dict:
+    """Clause-level labeler like v2, with complaint cues and a wider complaint vocabulary.
+
+    One difference in theme assignment: in a review that is mixed overall, a neutral
+    clause that directly follows a negative clause inherits that clause's complaint
+    polarity ("the community is cancer, the servers" -> multiplayer complaint), because
+    the Checkpoint 4 misses were mostly complaints split across commas.
+    """
+    lowered = _normalize(text)
+    clauses = [c.strip() for c in _CLAUSE_SPLIT_V3.split(lowered) if c and c.strip()]
+    scores = [clause_score_v3(c) for c in clauses]
+
+    positive = sum(s for s in scores if s > 0)
+    negative = -sum(s for s in scores if s < 0)
+    sentiment = (
+        'positive' if positive > negative
+        else 'negative' if negative > positive
+        else 'mixed'
+    )
+
+    praise: list[str] = []
+    complaints: list[str] = []
+    mentions: list[str] = []
+    previous = 0
+    for clause, score in zip(clauses, scores):
+        found = _themes_in(clause, KEYWORDS_V3)
+        for theme in found:
+            if theme not in mentions:
+                mentions.append(theme)
+        if score:
+            polarity = score
+        elif sentiment == 'positive':
+            polarity = 1
+        elif sentiment == 'negative':
+            polarity = -1
+        else:
+            polarity = -1 if previous < 0 else 0
+        target = praise if polarity > 0 else complaints if polarity < 0 else None
+        if target is not None:
+            for theme in found:
+                if theme not in target:
+                    target.append(theme)
+        previous = score
+
+    order = {t: i for i, t in enumerate(THEMES)}
+    return {
+        'recommendation_id': str(review_id),
+        'sentiment': sentiment,
+        'praise': sorted(praise, key=order.get),
+        'complaints': sorted(complaints, key=order.get),
+        'summary': '',
+        'label_error': None,
+        'label_method': 'keyword_baseline_v3',
+        'themes': sorted(mentions, key=order.get),
+    }
+
+
 def label_review(review_id: str, text: str, method: str = 'v2') -> dict:
     """Find the sentiment and themes of a review with the chosen keyword baseline."""
     if method == 'v1':
         return label_review_v1(review_id, text)
     if method == 'v2':
         return label_review_v2(review_id, text)
+    if method == 'v3':
+        return label_review_v3(review_id, text)
     raise ValueError(f'unknown labeling method {method!r}; expected one of {METHODS}')
 
 

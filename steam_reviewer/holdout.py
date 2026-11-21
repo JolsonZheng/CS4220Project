@@ -16,8 +16,14 @@ errors       export every review where v1 or v2 disagrees with the human labels 
              true/predicted sentiment, missed/extra themes) to
              ``data/results/<appid>_holdout_errors.csv`` with an empty ``error_category``
              column to fill in by hand
+review-sheet (Checkpoint 5) order the exported errors for review - missed complaints
+             first - into ``<appid>_holdout_error_review.csv``, copying any suggested
+             categories into ``suggested_category`` and leaving ``error_category`` and
+             ``category_source`` for a person to fill in
 error-summary  count the categorised errors -> ``<appid>_holdout_error_summary.json``
-             (fails if fewer than ``--min-reviewed`` rows have a category)
+             (fails if fewer than ``--min-reviewed`` rows have a category; when the file
+             has a ``category_source`` column only rows marked ``human`` count)
+rerun        also evaluates keyword_baseline_v3 (Checkpoint 5 complaint cues)
 
     python -m steam_reviewer.holdout 440 --mode check
     python -m steam_reviewer.holdout 440 --mode first
@@ -60,7 +66,12 @@ ERROR_CATEGORIES = (
     "other",
 )
 
-METHOD_NAMES = {"v1": "keyword_baseline_v1", "v2": "keyword_baseline_v2"}
+METHOD_NAMES = {"v1": "keyword_baseline_v1", "v2": "keyword_baseline_v2",
+                "v3": "keyword_baseline_v3"}
+
+# Category provenance in the error review sheet. Only rows a person confirmed count
+# towards the "at least 10 categorised errors" milestone.
+CATEGORY_SOURCES = ("human", "ai_suggested_unverified")
 
 
 def file_sha256(path) -> str:
@@ -190,7 +201,7 @@ def record_rerun(appid, holdout_file=None, dev_file=None, results_dir=RESULTS_DI
     if prov["holdout_sha256"] != first["provenance"]["holdout_sha256"]:
         raise SystemExit("The holdout file changed since the first result; relabelling the "
                          "holdout after seeing results invalidates it. Restore the frozen file.")
-    result = evaluate_holdout(holdout_path)
+    result = evaluate_holdout(holdout_path, methods=("v1", "v2", "v3"))
     delta = {}
     for name, now in result["summary"].items():
         before = first["summary"].get(name, {})
@@ -255,9 +266,77 @@ def export_errors(appid, holdout_file=None, results_dir=RESULTS_DIR) -> Path:
     return out
 
 
+def _priority(row) -> tuple:
+    """Sort key for the review sheet: missed complaints first, then v2 sentiment
+    errors on negative/mixed reviews, then other sentiment errors, then theme-only."""
+    missed_complaint = bool(str(row.get("true_complaints", "")).strip()) and any(
+        theme in str(row.get(f"{m}_missed", "")).split(";")
+        for m in ("v1", "v2")
+        for theme in str(row.get("true_complaints", "")).split(";") if theme
+    )
+    true_s = str(row.get("true_sentiment", ""))
+    v2_wrong = str(row.get("v2_sentiment", "")) != true_s
+    return (
+        0 if missed_complaint else 1,
+        0 if v2_wrong and true_s in {"negative", "mixed"} else 1,
+        0 if v2_wrong else 1,
+    )
+
+
+def review_sheet(errors: pd.DataFrame, suggestions: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Build the sheet a person fills in to confirm error categories.
+
+    Rows are ordered by :func:`_priority`. Suggested categories (e.g. the Checkpoint 4
+    AI suggestions) go in ``suggested_category`` only; ``error_category`` stays empty
+    and ``category_source`` is blank until a person writes ``human`` there, so a
+    suggestion can never be counted as a confirmed category by accident.
+    """
+    sheet = errors.copy()
+    sheet["recommendation_id"] = sheet["recommendation_id"].astype(str)
+    sheet["suggested_category"] = ""
+    sheet["suggestion_note"] = ""
+    if suggestions is not None and not suggestions.empty:
+        sug = suggestions.copy()
+        sug["recommendation_id"] = sug["recommendation_id"].astype(str)
+        sug = sug.drop_duplicates("recommendation_id").set_index("recommendation_id")
+        sheet["suggested_category"] = sheet["recommendation_id"].map(
+            sug.get("error_category", pd.Series(dtype=str))).fillna("")
+        sheet["suggestion_note"] = sheet["recommendation_id"].map(
+            sug.get("notes", pd.Series(dtype=str))).fillna("")
+    keys = sheet.apply(lambda r: _priority(r.to_dict()), axis=1)
+    sheet = sheet.assign(_key=keys).sort_values("_key", kind="stable").drop(columns="_key")
+    sheet.insert(0, "priority", range(1, len(sheet) + 1))
+    sheet["error_category"] = ""
+    sheet["category_source"] = ""
+    sheet["notes"] = ""
+    return sheet.reset_index(drop=True)
+
+
+def export_review_sheet(appid, errors_file=None, suggestions_file=None,
+                        results_dir=RESULTS_DIR) -> Path:
+    errors_path = Path(errors_file) if errors_file else Path(results_dir) / f"{appid}_holdout_errors.csv"
+    if not errors_path.exists():
+        raise SystemExit(f"Missing {errors_path}; run --mode errors first.")
+    out = Path(results_dir) / f"{appid}_holdout_error_review.csv"
+    if out.exists():
+        raise SystemExit(f"{out} exists; it may already hold confirmed categories. Move it first.")
+    suggestions = _read(suggestions_file) if suggestions_file and Path(suggestions_file).exists() else None
+    review_sheet(_read(errors_path), suggestions).to_csv(out, index=False)
+    return out
+
+
 def summarize_errors(errors: pd.DataFrame, min_reviewed: int = 10) -> dict:
     cats = errors["error_category"].astype(str).str.strip()
-    reviewed = errors[cats != ""]
+    if "category_source" in errors.columns:
+        sources = errors["category_source"].astype(str).str.strip()
+        bad = sorted(set(sources[sources != ""]) - set(CATEGORY_SOURCES))
+        if bad:
+            raise ValueError(f"unknown category_source value(s) {bad}; use one of {CATEGORY_SOURCES}")
+        # A category only counts once a person confirmed it.
+        reviewed = errors[(cats != "") & (sources == "human")]
+    else:
+        reviewed = errors[cats != ""]
+    cats = reviewed["error_category"].astype(str).str.strip()
     unknown = sorted(set(cats[cats != ""]) - set(ERROR_CATEGORIES))
     if unknown:
         raise ValueError(f"unknown error_category value(s) {unknown}; use one of {ERROR_CATEGORIES}")
@@ -270,6 +349,10 @@ def summarize_errors(errors: pd.DataFrame, min_reviewed: int = 10) -> dict:
         "by_category": {k: int(v) for k, v in counts.items()},
         "v2_sentiment_errors_reviewed": int((reviewed["v2_sentiment"] != reviewed["true_sentiment"]).sum())
         if "v2_sentiment" in reviewed else None,
+        "missed_complaints_reviewed": int(sum(
+            _priority(r.to_dict())[0] == 0 for _, r in reviewed.iterrows())),
+        "missed_complaints_total": int(sum(
+            _priority(r.to_dict())[0] == 0 for _, r in errors.iterrows())),
     }
 
 
@@ -277,7 +360,12 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Independent holdout evaluation (Checkpoint 4).")
     ap.add_argument("appid", type=int)
     ap.add_argument("--mode", required=True,
-                    choices=["check", "first", "rerun", "errors", "error-summary"])
+                    choices=["check", "first", "rerun", "errors", "review-sheet", "error-summary"])
+    ap.add_argument("--errors-file", type=Path, default=None,
+                    help="error CSV to read (review-sheet: default <appid>_holdout_errors.csv; "
+                         "error-summary: default <appid>_holdout_error_review.csv if present)")
+    ap.add_argument("--suggestions-file", type=Path, default=None,
+                    help="CSV of suggested categories to copy into suggested_category (review-sheet)")
     ap.add_argument("--holdout-file", type=Path, default=None,
                     help="default data/manual/<appid>_manual_v2.csv")
     ap.add_argument("--dev-file", type=Path, default=None,
@@ -298,9 +386,15 @@ def main(argv=None):
         print(f"Saved {record_rerun(args.appid, args.holdout_file, args.dev_file, args.results_dir, args.min_rows)}")
     elif args.mode == "errors":
         print(f"Saved {export_errors(args.appid, args.holdout_file, args.results_dir)}")
+    elif args.mode == "review-sheet":
+        print(f"Saved {export_review_sheet(args.appid, args.errors_file, args.suggestions_file, args.results_dir)}")
     else:
-        errors_path = args.results_dir / f"{args.appid}_holdout_errors.csv"
+        errors_path = args.errors_file
+        if errors_path is None:
+            review = args.results_dir / f"{args.appid}_holdout_error_review.csv"
+            errors_path = review if review.exists() else args.results_dir / f"{args.appid}_holdout_errors.csv"
         summary = summarize_errors(_read(errors_path), args.min_reviewed)
+        summary["errors_file"] = Path(errors_path).as_posix()
         out = args.results_dir / f"{args.appid}_holdout_error_summary.json"
         out.write_text(json.dumps(summary, indent=2), encoding="utf-8")
         print(json.dumps(summary, indent=2))

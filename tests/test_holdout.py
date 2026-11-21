@@ -130,7 +130,8 @@ def test_summarize_errors_requires_enough_reviewed():
         holdout.summarize_errors(errors, min_reviewed=10)
     s = holdout.summarize_errors(errors, min_reviewed=2)
     assert s == {"n_errors": 3, "n_reviewed": 2, "by_category": {"sarcasm": 1, "negation": 1},
-                 "v2_sentiment_errors_reviewed": 1}
+                 "v2_sentiment_errors_reviewed": 1,
+                 "missed_complaints_reviewed": 0, "missed_complaints_total": 0}
 
 
 def test_summarize_errors_rejects_unknown_category():

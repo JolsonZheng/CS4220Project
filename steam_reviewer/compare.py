@@ -35,6 +35,74 @@ def _game_summary(reviews: pd.DataFrame) -> dict:
     return {'review_statistics': summarize(reviews), 'methods': methods}
 
 
+def _utc(value) -> pd.Timestamp | None:
+    if value is None or value == '':
+        return None
+    ts = pd.Timestamp(value)
+    return ts.tz_localize('UTC') if ts.tzinfo is None else ts.tz_convert('UTC')
+
+
+def filter_window(reviews: pd.DataFrame, start=None, end=None) -> pd.DataFrame:
+    """Keep reviews created in ``[start, end)`` (UTC). A date-only ``end`` such as
+    ``2026-11-08`` therefore excludes that day; pass the following day to include it."""
+    start_ts, end_ts = _utc(start), _utc(end)
+    if start_ts is not None and end_ts is not None and start_ts >= end_ts:
+        raise ValueError('window start must be before window end')
+    created = pd.to_datetime(reviews['created_at'], utc=True)
+    keep = pd.Series(True, index=reviews.index)
+    if start_ts is not None:
+        keep &= created >= start_ts
+    if end_ts is not None:
+        keep &= created < end_ts
+    return reviews[keep]
+
+
+def matched_windows(first: pd.DataFrame, second: pd.DataFrame, mode: str = 'overlap',
+                    days: float | None = None) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+    """Make two samples comparable in time.
+
+    ``overlap``  keep only reviews created while *both* samples were being written
+                 (intersection of their date ranges). Fails if the ranges are disjoint,
+                 which is the honest answer for the Checkpoint 4 samples (App 440:
+                 Oct 9-11; App 730: Nov 8): refetch one game in the other's window.
+    ``recent``   keep each game's most recent ``days`` days before its own last review.
+                 The calendar dates differ, but both windows have the same length and
+                 the same position relative to collection time.
+    """
+    created_a = pd.to_datetime(first['created_at'], utc=True)
+    created_b = pd.to_datetime(second['created_at'], utc=True)
+    ranges = {
+        'first_range': [created_a.min().isoformat(), created_a.max().isoformat()],
+        'second_range': [created_b.min().isoformat(), created_b.max().isoformat()],
+    }
+    if mode == 'overlap':
+        start = max(created_a.min(), created_b.min())
+        end = min(created_a.max(), created_b.max())
+        if start > end:
+            raise ValueError(
+                'the two samples do not overlap in time '
+                f"({ranges['first_range']} vs {ranges['second_range']}); "
+                'refetch one game so both cover the same dates, or use --align recent')
+        a = first[(created_a >= start) & (created_a <= end)]
+        b = second[(created_b >= start) & (created_b <= end)]
+        meta = {'mode': 'overlap', 'start': start.isoformat(), 'end': end.isoformat(), **ranges}
+    elif mode == 'recent':
+        if not days or days <= 0:
+            raise ValueError('--align recent needs a positive --days')
+        span = pd.Timedelta(days=days)
+        a = first[created_a > created_a.max() - span]
+        b = second[created_b > created_b.max() - span]
+        meta = {'mode': 'recent', 'days': days, **ranges}
+    else:
+        raise ValueError("align mode must be 'overlap' or 'recent'")
+    if a.empty or b.empty:
+        raise ValueError('the matched window leaves no reviews for one of the games')
+    meta.update({'first_kept': int(len(a)), 'second_kept': int(len(b)),
+                 'first_dropped': int(len(first) - len(a)),
+                 'second_dropped': int(len(second) - len(b))})
+    return a, b, meta
+
+
 def compare_games(first: pd.DataFrame, second: pd.DataFrame,
                   first_appid: int, second_appid: int) -> dict:
     """Return a stable JSON-serializable side-by-side comparison.
@@ -79,6 +147,11 @@ def main(argv=None) -> None:
     ap.add_argument('--raw-dir', type=Path, default=Path('data/raw'))
     ap.add_argument('--out-dir', type=Path, default=Path('data/results'))
     ap.add_argument('--no-save', action='store_true', help='Print JSON without writing a result file')
+    ap.add_argument('--start', default=None, help='keep reviews created on/after this UTC date (both games)')
+    ap.add_argument('--end', default=None, help='keep reviews created before this UTC date (both games)')
+    ap.add_argument('--align', choices=['overlap', 'recent'], default=None,
+                    help='match the two samples in time (see matched_windows)')
+    ap.add_argument('--days', type=float, default=None, help='window length for --align recent')
     args = ap.parse_args(argv)
     if args.first_appid <= 0 or args.second_appid <= 0 or args.first_appid == args.second_appid:
         ap.error('provide two distinct positive Steam app IDs')
@@ -89,11 +162,26 @@ def main(argv=None) -> None:
             ap.error(f'no saved reviews for app {appid}; run: '
                      f'python -m steam_reviewer.fetch {appid} --max-reviews 200')
         frames.append(reviews)
+    window = None
+    try:
+        if args.start or args.end:
+            frames = [filter_window(f, args.start, args.end) for f in frames]
+            window = {'mode': 'fixed', 'start': args.start, 'end': args.end}
+            if any(f.empty for f in frames):
+                ap.error('the date filter leaves no reviews for one of the games')
+        if args.align:
+            frames[0], frames[1], align_meta = matched_windows(frames[0], frames[1], args.align, args.days)
+            window = {**(window or {}), **align_meta}
+    except ValueError as exc:
+        ap.error(str(exc))
     result = compare_games(*frames, args.first_appid, args.second_appid)
+    if window is not None:
+        result['window'] = window
     print(json.dumps(result, indent=2, allow_nan=False))
     if not args.no_save:
         args.out_dir.mkdir(parents=True, exist_ok=True)
-        path = args.out_dir / f'{args.first_appid}_vs_{args.second_appid}_comparison.json'
+        suffix = '' if window is None else f"_{window.get('mode', 'window')}"
+        path = args.out_dir / f'{args.first_appid}_vs_{args.second_appid}_comparison{suffix}.json'
         path.write_text(json.dumps(result, indent=2, allow_nan=False) + '\n', encoding='utf-8')
         print(f'\nSaved: {path}')
 
