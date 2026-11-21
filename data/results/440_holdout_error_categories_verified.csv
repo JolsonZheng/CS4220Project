@@ -1,0 +1,19 @@
+﻿recommendation_id,review_text,true_sentiment,true_praise,true_complaints,v1_sentiment,v1_missed,v1_extra,v2_sentiment,v2_missed,v2_extra,error_category,notes,category_source
+237360031,"the game is held together by a cardboard cutout of a cow, and the community is cancer, but when that guy said ""pootis"", that was funny ♥♥♥♥.",mixed,gameplay,multiplayer,mixed,gameplay;multiplayer,,mixed,gameplay;multiplayer,,theme_missed,Community criticism and gameplay enjoyment: theme keywords not captured.,
+237282132,is fun,positive,gameplay,,positive,gameplay,,positive,gameplay,,theme_missed,“fun” is positive but gameplay theme not extracted.,
+237435706,Fun,positive,gameplay,,positive,gameplay,,positive,gameplay,,theme_missed,“Fun” implies gameplay praise in the supplied reference.,
+237431751,gudder game,positive,,,mixed,,,mixed,,,missing_vocabulary,“gudder” is positive slang unrecognized by v2.,
+237403026,"This is the best game ever 
+also the scout is peak and the heavys a spyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",positive,gameplay,,mixed,gameplay,,positive,gameplay,,theme_missed,Game/character praise lacks a detected gameplay theme.,
+237395068,">Enter TF2
+>Find a game
+>Either get absolutely ♥♥♥♥♥♥ by a spinbot or get dominated by a furry named ""DoctorSex:3"" with a pocket medic willing to suck them off while they're camping with a ♥♥♥♥♥♥♥ minigun
+>Leave
+
+I ♥♥♥♥♥♥♥ hate this game",negative,,gameplay;multiplayer,negative,gameplay;multiplayer,,negative,gameplay;multiplayer,,theme_missed,Spinbot and server experience complaint themes not detected.,
+237342534,"Yeah, It's pretty cool I guess. It would be cooler if the MvM update came out sooner so I can gamble for another 1300 hours",mixed,,developer_support;monetization,mixed,developer_support;monetization,,positive,developer_support;monetization,content_length;developer_support,theme_polarity,Update complaint and monetization theme missed; spurious themes added.,
+237342450,топ,positive,,,mixed,,,mixed,,,non_english,"Cyrillic slang top indicates approval, missed by English keyword rules.",
+237305154,valve please im BEGING give this game a proper update the last update (a proper one) was IN 2019!,negative,,developer_support,mixed,developer_support,,mixed,developer_support,,implicit_complaint,Begging for proper update implies dissatisfaction without standard negative cues.,
+237409250,greatest shooter game to last 20 years really big community and even on my bad laptop it runs really well its just a great game,positive,gameplay;multiplayer;performance,,mixed,gameplay;multiplayer;performance,,mixed,gameplay;multiplayer;performance,,missing_vocabulary,Positive context about community and low-end performance missed by polarity cues.,
+237317793,Its a really good game it just you will have to get used to the controls,mixed,gameplay,difficulty,positive,difficulty,,positive,difficulty,,theme_missed,Controls difficulty criticism missed and mixed sentiment simplified to positive.,
+237336406,"hahahahaha, you are dead loser",mixed,,,mixed,,,negative,,,label_ambiguity,Taunting line has unclear target; negative classifier differs from mixed reference.,
