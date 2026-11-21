@@ -1,0 +1,18 @@
+{
+  "v3": {
+    "n_reviews": 50,
+    "sentiment_accuracy": 0.58,
+    "praise_precision": 0.333,
+    "praise_recall": 0.182,
+    "complaint_precision": 0.857,
+    "complaint_recall": 0.545
+  },
+  "v4": {
+    "n_reviews": 50,
+    "sentiment_accuracy": 0.58,
+    "praise_precision": 0.375,
+    "praise_recall": 0.273,
+    "complaint_precision": 0.857,
+    "complaint_recall": 0.545
+  }
+}
