@@ -112,7 +112,7 @@ LABEL_COLUMNS = [
     'summary', 'label_error', 'label_method', 'themes',
 ]
 
-METHODS = ('v1', 'v2', 'v3')
+METHODS = ('v1', 'v2', 'v3', 'v4')
 
 
 def _contains(text: str, term: str) -> bool:
@@ -366,6 +366,51 @@ def label_review_v3(review_id: str, text: str) -> dict:
         'themes': sorted(mentions, key=order.get),
     }
 
+# v4: context-aware praise detection
+_GAMEPLAY_PRAISE = re.compile(
+    r"\b(?:really\s+)?(?:fun|enjoyable|addictive)\b"
+    r"|\b(?:great|amazing|excellent|best)\s+game\b"
+)
+
+_NEGATED_PRAISE = re.compile(
+    r"\b(?:not|never|isnt|isn't|no|hardly)\s+"
+    r"(?:really\s+|very\s+)?"
+    r"(?:fun|enjoyable|addictive)\b"
+)
+
+
+def label_review_v4(review_id: str, text: str) -> dict:
+    result = label_review_v3(review_id, text)
+    lowered = _normalize(text)
+
+    clauses = [
+        c.strip()
+        for c in _CLAUSE_SPLIT_V3.split(lowered)
+        if c and c.strip()
+    ]
+
+    praise = set(result["praise"])
+    complaints = set(result["complaints"])
+    themes = set(result["themes"])
+
+    for clause in clauses:
+        if (
+            _GAMEPLAY_PRAISE.search(clause)
+            and not _NEGATED_PRAISE.search(clause)
+            and clause_score_v3(clause) > 0
+        ):
+            praise.add("gameplay")
+            themes.add("gameplay")
+
+    order = {theme: i for i, theme in enumerate(THEMES)}
+
+    result["praise"] = sorted(praise, key=order.get)
+    result["complaints"] = sorted(complaints, key=order.get)
+    result["themes"] = sorted(themes, key=order.get)
+    result["label_method"] = "keyword_baseline_v4"
+
+    return result
+
 
 def label_review(review_id: str, text: str, method: str = 'v2') -> dict:
     """Find the sentiment and themes of a review with the chosen keyword baseline."""
@@ -375,6 +420,8 @@ def label_review(review_id: str, text: str, method: str = 'v2') -> dict:
         return label_review_v2(review_id, text)
     if method == 'v3':
         return label_review_v3(review_id, text)
+    if method == 'v4':
+        return label_review_v4(review_id, text)
     raise ValueError(f'unknown labeling method {method!r}; expected one of {METHODS}')
 
 
