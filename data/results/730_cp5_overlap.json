@@ -1,0 +1,8 @@
+{
+  "evaluation_game": 730,
+  "evaluation_reviews": 50,
+  "original_reviews": 200,
+  "overlapping_reviews": 0,
+  "sampling": "25 positive and 25 negative Steam recommendations",
+  "reference_labels": "AI-assisted, subsequently reviewed by user"
+}
