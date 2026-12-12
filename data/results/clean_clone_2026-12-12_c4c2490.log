@@ -1,0 +1,286 @@
+# run_at_utc: 2026-12-12T04:39:20.457754+00:00
+# source: C:\Users\jolso\OneDrive - Georgia Institute of Technology\Documents\GitHub\CS4220Project
+# branch: checkpoint6
+# commit: c4c2490ca46a4586bfa39fb2b5930fcd3cd5ae01
+# host_python: 3.13.17 (Windows)
+
+## git clone -> exit 0
+Cloning into 'C:\Users\jolso\AppData\Local\Temp\steam_reviewer_clean_u9r1sl5j\repo'...
+warning: --depth is ignored in local clones; use file:// instead.
+done.
+
+## python -m venv .venv -> exit 0
+
+
+## pip install -r requirements.txt -> exit 0
+Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Using cached pytz-2026.6-py2.py3-none-any.whl (506 kB)
+Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: pytz, urllib3, tzdata, pygments, pluggy, packaging, numpy, iniconfig, idna, colorama, charset_normalizer, certifi, requests, python-dateutil, pytest, pandas
+
+Successfully installed certifi-2026.11.20 charset_normalizer-3.5.3 colorama-0.4.6 idna-3.22 iniconfig-2.3.1 numpy-2.3.5 packaging-26.4 pandas-2.2.3 pluggy-1.7.0 pygments-2.21.0 pytest-9.0.2 python-dateutil-4.0.0 pytz-2026.6 requests-2.32.5 tzdata-2026.6 urllib3-2.8.0
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: C:\Users\jolso\AppData\Local\Temp\steam_reviewer_clean_u9r1sl5j\repo\.venv\Scripts\python.exe -m pip install --upgrade pip
+
+## pip freeze
+certifi==2026.11.20
+charset-normalizer==3.5.3
+colorama==0.4.6
+idna==3.22
+iniconfig==2.3.1
+numpy==2.3.5
+packaging==26.4
+pandas==2.2.3
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==9.0.2
+python-dateutil==4.0.0
+pytz==2026.6
+requests==2.32.5
+tzdata==2026.6
+urllib3==2.8.0
+
+## pytest: python -m pytest -q -> exit 0
+........................................................................ [ 36%]
+........................................................................ [ 72%]
+......................................................                   [100%]
+198 passed in 3.80s
+
+## 440 reference check: python -m steam_reviewer.holdout 440 --mode check --holdout-file data/manual/440_manual_verified_second_50_updated.csv -> exit 0
+{
+  "ok": true,
+  "problems": [],
+  "balance": {
+    "n_reviews": 50,
+    "n_human": 50,
+    "thumbs_up": 48,
+    "thumbs_down": 2,
+    "median_length": 17.5,
+    "long_reviews": 25,
+    "true_sentiment_counts": {
+      "positive": 33,
+      "negative": 3,
+      "mixed": 14
+    },
+    "overlap_with_dev": 0
+  }
+}
+
+## 730 v3/v4 reproduce: python -m steam_reviewer.final_eval evaluate data/manual/730_cp5_reference_50_labeled.csv --out data/results/730_v3_v4_reproduced.json --expect data/results/730_cp5_v3_v4_comparison.json -> exit 0
+Saved data\results\730_v3_v4_reproduced.json
+v3 {"n_reviews": 50, "sentiment_accuracy": 0.58, "praise_precision": 0.333, "praise_recall": 0.182, "complaint_precision": 0.857, "complaint_recall": 0.545}
+v4 {"n_reviews": 50, "sentiment_accuracy": 0.58, "praise_precision": 0.375, "praise_recall": 0.273, "complaint_precision": 0.857, "complaint_recall": 0.545}
+MATCH
+
+## 440 v3/v4 reproduce: python -m steam_reviewer.final_eval evaluate data/manual/440_manual_verified_second_50_updated.csv --out data/results/440_v3_v4_reproduced.json -> exit 0
+Saved data\results\440_v3_v4_reproduced.json
+v3 {"n_reviews": 50, "sentiment_accuracy": 0.66, "praise_precision": 0.75, "praise_recall": 0.125, "complaint_precision": 0.545, "complaint_recall": 0.75}
+v4 {"n_reviews": 50, "sentiment_accuracy": 0.66, "praise_precision": 0.8, "praise_recall": 0.5, "complaint_precision": 0.545, "complaint_recall": 0.75}
+
+## 730 overlap: python -m steam_reviewer.final_eval overlap data/manual/730_cp5_reference_50_labeled.csv --raw-dir data/raw/730 --expect data/results/730_cp5_overlap.json -> exit 0
+{
+  "reference_file": "data/manual/730_cp5_reference_50_labeled.csv",
+  "raw_dirs": [
+    "data/raw/730"
+  ],
+  "evaluation_reviews": 50,
+  "original_reviews": 200,
+  "overlapping_reviews": 0
+}
+MATCH
+
+## 440 CP6 reproduce: python -m steam_reviewer.final_eval evaluate data/manual/440_manual_verified_second_50_updated.csv --methods v3 v4 v5 --out data/results/440_cp6_reproduced.json --expect data/results/440_cp6_comparison.json -> exit 0
+Saved data\results\440_cp6_reproduced.json
+v3 {"n_reviews": 50, "sentiment_accuracy": 0.66, "praise_precision": 0.75, "praise_recall": 0.125, "complaint_precision": 0.545, "complaint_recall": 0.75}
+v4 {"n_reviews": 50, "sentiment_accuracy": 0.66, "praise_precision": 0.8, "praise_recall": 0.5, "complaint_precision": 0.545, "complaint_recall": 0.75}
+v5 {"n_reviews": 50, "sentiment_accuracy": 0.66, "praise_precision": 0.8, "praise_recall": 0.5, "complaint_precision": 0.545, "complaint_recall": 0.75}
+MATCH
+
+## 730 CP6 reproduce: python -m steam_reviewer.final_eval evaluate data/manual/730_cp5_reference_50_labeled.csv --methods v3 v4 v5 --out data/results/730_cp6_reproduced.json --expect data/results/730_cp6_comparison.json -> exit 0
+Saved data\results\730_cp6_reproduced.json
+v3 {"n_reviews": 50, "sentiment_accuracy": 0.58, "praise_precision": 0.333, "praise_recall": 0.182, "complaint_precision": 0.857, "complaint_recall": 0.545}
+v4 {"n_reviews": 50, "sentiment_accuracy": 0.58, "praise_precision": 0.375, "praise_recall": 0.273, "complaint_precision": 0.857, "complaint_recall": 0.545}
+v5 {"n_reviews": 50, "sentiment_accuracy": 0.58, "praise_precision": 0.375, "praise_recall": 0.273, "complaint_precision": 0.889, "complaint_recall": 0.727}
+MATCH
+
+## provenance: python -m steam_reviewer.final_eval provenance --out data/results/data_provenance.json -> exit 0
+Saved data\results\data_provenance.json
+440_dev_30: 30 reviews, 0 not found in committed raw pages
+440_first_50: 50 reviews, 0 not found in committed raw pages
+440_second_50: 50 reviews, 0 not found in committed raw pages
+440_second_50_updated: 50 reviews, 0 not found in committed raw pages
+730_cp5_50: 50 reviews, 0 not found in committed raw pages
+
+## consolidate: python -m steam_reviewer.final_eval consolidate -> exit 0
+Saved data\results\final_comparison.json
+Saved data\results\final_comparison.md
+| Set | Method | n | Sentiment acc. | Praise P | Praise R | Complaint P | Complaint R |
+|---|---|---|---|---|---|---|---|
+| CP4 first set (App 440) | v1 | 50 | 44.0% | 20.0% | 4.2% | - | 0.0% |
+| CP4 first set (App 440) | v2 | 50 | 58.0% | 37.5% | 25.0% | 75.0% | 30.0% |
+| CP4 second set (App 440) | v1 | 50 | 54.0% | 50.0% | 4.2% | - | 0.0% |
+| CP4 second set (App 440) | v2 | 50 | 64.0% | 57.1% | 16.7% | - | 0.0% |
+| CP5 rerun (App 440) | v1 | 50 | 54.0% | 50.0% | 4.2% | - | 0.0% |
+| CP5 rerun (App 440) | v2 | 50 | 64.0% | 57.1% | 16.7% | - | 0.0% |
+| CP5 rerun (App 440) | v3 | 50 | 66.0% | 75.0% | 12.5% | 54.5% | 75.0% |
+| CP5 v3/v4 (App 440, reproduced) | v3 | 50 | 66.0% | 75.0% | 12.5% | 54.5% | 75.0% |
+| CP5 v3/v4 (App 440, reproduced) | v4 | 50 | 66.0% | 80.0% | 50.0% | 54.5% | 75.0% |
+| CP6 v3/v4/v5 (App 440) | v3 | 50 | 66.0% | 75.0% | 12.5% | 54.5% | 75.0% |
+| CP6 v3/v4/v5 (App 440) | v4 | 50 | 66.0% | 80.0% | 50.0% | 54.5% | 75.0% |
+| CP6 v3/v4/v5 (App 440) | v5 | 50 | 66.0% | 80.0% | 50.0% | 54.5% | 75.0% |
+| CP6 v3/v4/v5 (App 730) | v3 | 50 | 58.0% | 33.3% | 18.2% | 85.7% | 54.5% |
+| CP6 v3/v4/v5 (App 730) | v4 | 50 | 58.0% | 37.5% | 27.3% | 85.7% | 54.5% |
+| CP6 v3/v4/v5 (App 730) | v5 | 50 | 58.0% | 37.5% | 27.3% | 88.9% | 72.7% |
+| CP5 v3/v4 (App 730) | v3 | 50 | 58.0% | 33.3% | 18.2% | 85.7% | 54.5% |
+| CP5 v3/v4 (App 730) | v4 | 50 | 58.0% | 37.5% | 27.3% | 85.7% | 54.5% |
+
+Checkpoint 4 first vs second App 440 set:
+- shared review IDs: 0
+- thumbs up/down: first {'up': 42, 'down': 8}, second {'up': 48, 'down': 2}
+- reference sentiments: first {'positive': 24, 'mixed': 19, 'negative': 7}, second {'positive': 33, 'mixed': 14, 'negative': 3}
+- accuracy change (second - first): {'v1': 0.1, 'v2': 0.06}
+
+## CP4 first set: python -m steam_reviewer.final_eval evaluate data/manual/440_ai_assisted_reference_50.csv --methods v1 v2 --out data/results/440_cp4_first_reproduced.json -> exit 0
+Saved data\results\440_cp4_first_reproduced.json
+v1 {"n_reviews": 50, "sentiment_accuracy": 0.44, "praise_precision": 0.2, "praise_recall": 0.042, "complaint_precision": null, "complaint_recall": 0.0}
+v2 {"n_reviews": 50, "sentiment_accuracy": 0.58, "praise_precision": 0.375, "praise_recall": 0.25, "complaint_precision": 0.75, "complaint_recall": 0.3}
+
+## CP4 second set: python -m steam_reviewer.final_eval evaluate data/manual/440_manual_verified_second_50.csv --methods v1 v2 --out data/results/440_cp4_second_reproduced.json -> exit 0
+Saved data\results\440_cp4_second_reproduced.json
+v1 {"n_reviews": 50, "sentiment_accuracy": 0.54, "praise_precision": 0.5, "praise_recall": 0.042, "complaint_precision": null, "complaint_recall": 0.0}
+v2 {"n_reviews": 50, "sentiment_accuracy": 0.64, "praise_precision": 0.571, "praise_recall": 0.167, "complaint_precision": null, "complaint_recall": 0.0}
+
+## matched time window: python scripts/cp6_matched_window.py -> exit 0
+        "developer_support": {
+          "count": 22,
+          "pct": 2.213
+        },
+        "difficulty": {
+          "count": 6,
+          "pct": 0.604
+        },
+        "gameplay": {
+          "count": 11,
+          "pct": 1.107
+        },
+        "graphics": {
+          "count": 1,
+          "pct": 0.101
+        },
+        "monetization": {
+          "count": 10,
+          "pct": 1.006
+        },
+        "multiplayer": {
+          "count": 109,
+          "pct": 10.966
+        },
+        "performance": {
+          "count": 2,
+          "pct": 0.201
+        },
+        "price_value": {
+          "count": 10,
+          "pct": 1.006
+        },
+        "story": {
+          "count": 2,
+          "pct": 0.201
+        }
+      }
+    }
+  }
+}
+
+## saved game comparison: python -m steam_reviewer.compare 440 730 -> exit 0
+            "audio": 1,
+            "difficulty": 1
+          },
+          "top_complaints": {
+            "multiplayer": 11,
+            "price_value": 2,
+            "bugs": 1,
+            "developer_support": 1
+          },
+          "theme_mentions": {
+            "multiplayer": 26,
+            "difficulty": 6,
+            "gameplay": 6,
+            "content_length": 5,
+            "developer_support": 5,
+            "price_value": 5,
+            "bugs": 2,
+            "story": 2,
+            "audio": 1
+          },
+          "agreement_with_steam": {
+            "n_reviews": 200,
+            "n_label_errors": 0,
+            "n_mixed": 120,
+            "polar_agreement": 0.938
+          }
+        }
+      }
+    }
+  },
+  "second_minus_first": {
+    "steam_recommendation_percentage_points": -4.0,
+    "median_playtime_at_review_hours": 548.4,
+    "median_review_length_characters": 1,
+    "sample_review_count": 0
+  },
+  "limitations": "These are saved convenience samples, which can differ in size and date range. Keyword sentiment is a prediction; Steam thumbs-up is a separate author signal. Cross-game sentiment accuracy requires reference labels for each game."
+}
+
+Saved: data\results\440_vs_730_comparison.json
+
+## saved daily trends: python -m steam_reviewer.trends 440 --frequency D --min-reviews 10 -> exit 0
+      "sufficient_sample": true,
+      "pct_steam_recommended": 87.0,
+      "predicted_sentiment": {
+        "positive": 17,
+        "negative": 5,
+        "mixed": 24
+      },
+      "theme_mentions": {
+        "price_value": 1,
+        "content_length": 4,
+        "multiplayer": 6,
+        "difficulty": 1,
+        "developer_support": 2
+      },
+      "theme_mention_pct": {
+        "price_value": 2.2,
+        "content_length": 8.7,
+        "multiplayer": 13.0,
+        "difficulty": 2.2,
+        "developer_support": 4.3
+      }
+    }
+  ],
+  "first_to_last_sufficient_window": {
+    "from_period": "2026-10-09",
+    "to_period": "2026-10-11",
+    "steam_recommended_percentage_point_change": -3.0,
+    "theme_mention_percentage_point_change": {
+      "gameplay": -4.0,
+      "performance": -6.0,
+      "price_value": -1.8,
+      "content_length": 8.7,
+      "multiplayer": 7.0,
+      "difficulty": 2.2,
+      "developer_support": -7.7
+    }
+  },
+  "limitations": "Convenience sample from saved Steam pages; windows are UTC review creation dates. No patch attribution or population-level inference; small windows are flagged."
+}
+Saved data\results\440_trends_d.json
+
+# RESULT: ALL COMMANDS PASSED
