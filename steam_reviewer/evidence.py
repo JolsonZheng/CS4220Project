@@ -21,12 +21,21 @@ from pathlib import Path
 
 DEFAULT_ARTIFACTS = (
     "data/manual/440_manual_verified_second_50.csv",
+    "data/manual/440_manual_verified_second_50_updated.csv",
+    "data/manual/730_cp5_reference_50_labeled.csv",
     "data/results/440_holdout_first.json",
     "data/results/440_holdout_errors.csv",
+    "data/results/440_holdout_error_categories_verified.csv",
     "data/results/440_vs_730_comparison.json",
     "data/results/440_trends_d.json",
+    "data/results/cp5_baseline/440_holdout_first.json",
+    "data/results/cp5_baseline/440_holdout_run_01.json",
+    "data/results/730_cp5_v3_v4_comparison.json",
+    "data/results/730_cp5_overlap.json",
     "data/raw/440",
     "data/raw/730",
+    "data/raw/730_cp5_positive",
+    "data/raw/730_cp5_negative",
 )
 OUT = Path("data/results/evidence_manifest.json")
 
@@ -71,16 +80,32 @@ def describe(path: str, root: Path = Path(".")) -> dict:
     return entry
 
 
-def build_manifest(paths=DEFAULT_ARTIFACTS, root: Path = Path(".")) -> dict:
+def branch_status(root: Path = Path("."), branch: str = "main") -> dict:
+    """Is HEAD on ``branch``? The report's Submission Commit should be reachable from main,
+    so a reader who clones the default branch sees the graded code."""
+    head = _git(["rev-parse", "HEAD"], root)
+    tip = _git(["rev-parse", branch], root)
+    contained = _git(["merge-base", "--is-ancestor", "HEAD", branch], root) is not None
+    return {"branch": branch, "branch_tip": tip, "head": head,
+            "head_on_branch": bool(head and tip and contained),
+            "head_is_branch_tip": bool(head and tip and head == tip)}
+
+
+def build_manifest(paths=DEFAULT_ARTIFACTS, root: Path = Path("."), branch: str | None = None) -> dict:
     entries = [describe(p, root) for p in paths]
     problems = [f"{e['path']}: missing" for e in entries if not e["exists"]]
     problems += [f"{e['path']}: not committed" for e in entries
                  if e["exists"] and not e.get("last_commit")]
     problems += [f"{e['path']}: has uncommitted changes" for e in entries
                  if e.get("uncommitted_changes")]
+    branch_info = branch_status(root, branch) if branch else None
+    if branch_info and not branch_info["head_on_branch"]:
+        problems.append(f"HEAD is not on {branch}: merge the submission branch into {branch} "
+                        "before quoting the Submission Commit")
     return {
         "created_at": datetime.now(timezone.utc).isoformat(),
         "head": _git(["rev-parse", "HEAD"], root),
+        "branch": branch_info,
         "artifacts": entries,
         "ok": not problems,
         "problems": problems,
@@ -91,8 +116,10 @@ def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description="Record sha256 and commit for each evidence artifact.")
     ap.add_argument("paths", nargs="*", help="artifacts (files or directories); default: CP4/CP5 evidence")
     ap.add_argument("--out", type=Path, default=OUT)
+    ap.add_argument("--branch", default="main",
+                    help="branch the Submission Commit must be on ('' to skip the check)")
     args = ap.parse_args(argv)
-    manifest = build_manifest(args.paths or DEFAULT_ARTIFACTS)
+    manifest = build_manifest(args.paths or DEFAULT_ARTIFACTS, branch=args.branch or None)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(manifest, indent=2))

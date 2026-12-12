@@ -67,7 +67,7 @@ ERROR_CATEGORIES = (
 )
 
 METHOD_NAMES = {"v1": "keyword_baseline_v1", "v2": "keyword_baseline_v2",
-                "v3": "keyword_baseline_v3"}
+                "v3": "keyword_baseline_v3", "v4": "keyword_baseline_v4"}
 
 # Category provenance in the error review sheet. Only rows a person confirmed count
 # towards the "at least 10 categorised errors" milestone.
@@ -201,7 +201,7 @@ def record_rerun(appid, holdout_file=None, dev_file=None, results_dir=RESULTS_DI
     if prov["holdout_sha256"] != first["provenance"]["holdout_sha256"]:
         raise SystemExit("The holdout file changed since the first result; relabelling the "
                          "holdout after seeing results invalidates it. Restore the frozen file.")
-    result = evaluate_holdout(holdout_path, methods=("v1", "v2", "v3"))
+    result = evaluate_holdout(holdout_path, methods=("v1", "v2", "v3", "v4"))
     delta = {}
     for name, now in result["summary"].items():
         before = first["summary"].get(name, {})

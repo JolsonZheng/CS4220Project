@@ -137,3 +137,118 @@ Sampling windows and sizes may differ. V1/v2 sentiment and theme counts are
 predictions; comparing their counts across games is not a measurement of
 classification accuracy. To claim cross-game generalization accuracy, create
 independent reference labels for the second game and evaluate them separately.
+
+## Checkpoint 5 results: reproduce them from a clean clone
+
+Everything below runs offline from committed files: no Steam request, no API key.
+Target: Python 3.9-3.12 on Windows (PowerShell) and Linux. Package versions are
+pinned in `requirements.txt` (requests 2.32.3, pandas 2.2.3, pytest 8.3.4).
+
+### 1. Setup
+
+```bash
+git clone --branch main <repository URL> CS4220Project
+cd CS4220Project
+python -m venv .venv
+source .venv/bin/activate          # PowerShell: .venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+### 2. Tests
+
+```bash
+python -m steam_reviewer.testlog --label cp6
+```
+
+Expected: the last line reads `NNN passed` with no failures, and a dated log
+`data/results/pytest_cp6_<date>_<sha>.log` is written (commit hash in its header).
+
+### 3. Reference sets and data provenance
+
+```bash
+python -m steam_reviewer.holdout 440 --mode check --holdout-file data/manual/440_manual_verified_second_50_updated.csv
+python -m steam_reviewer.final_eval provenance
+```
+
+`data/results/data_provenance.json` lists, for each reference set (App 440 development 30,
+App 440 first 50, App 440 second 50 and its notes update, App 730 Checkpoint 5 50): the file
+sha256, every sampled review ID, thumbs-up/down, `label_source` counts, how the labels were
+made, the raw pages they came from (sha256 per directory) and any ID not found in those pages.
+
+How the labels were made (also in that file):
+
+| Set | File | Labels |
+|---|---|---|
+| App 440 first 50 | `data/manual/440_ai_assisted_reference_50.csv` | AI-annotated, not verified |
+| App 440 second 50 | `data/manual/440_manual_verified_second_50.csv` (+ `_updated`) | AI-prelabeled, then reviewed by the developer; not blind; 48 up / 2 down |
+| App 730 Checkpoint 5 | `data/manual/730_cp5_reference_50_labeled.csv` | AI-assisted, then reviewed by the developer; 25 up / 25 down |
+
+The App 730 reviews come from two separate fetches (`data/raw/730_cp5_positive/730`,
+`data/raw/730_cp5_negative/730`, 100 reviews each); 25 of each were kept.
+
+### 4. v3 vs v4 on App 730, and the zero-overlap check
+
+```bash
+python -m steam_reviewer.final_eval evaluate data/manual/730_cp5_reference_50_labeled.csv --out data/results/730_v3_v4_reproduced.json --expect data/results/730_cp5_v3_v4_comparison.json
+python -m steam_reviewer.final_eval overlap data/manual/730_cp5_reference_50_labeled.csv --raw-dir data/raw/730 --expect data/results/730_cp5_overlap.json
+```
+
+Each must end with `MATCH`. The committed App 730 numbers are:
+
+| | Sentiment acc. | Praise P | Praise R | Complaint P | Complaint R |
+|---|---|---|---|---|---|
+| v3 | 58.0% | 33.3% | 18.2% | 85.7% | 54.5% |
+| v4 | 58.0% | 37.5% | 27.3% | 85.7% | 54.5% |
+
+Overlap with the 200 App 730 reviews fetched at Checkpoint 4: 0 review IDs.
+If `MISMATCH` is printed, the committed JSON was not produced by the current rules or
+reference file: the lines after it name each differing number.
+
+### 5. v3 vs v4 on App 440 (development set)
+
+```bash
+python -m steam_reviewer.final_eval evaluate data/manual/440_manual_verified_second_50_updated.csv --out data/results/440_v3_v4_reproduced.json
+```
+
+v4 was designed after looking at the App 440 praise misses, so this is a development-set
+result, not a holdout. `holdout --mode rerun` now also reports v4.
+
+### 6. One table for every comparison (Checkpoint 4 first and second sets included)
+
+```bash
+python -m steam_reviewer.final_eval consolidate
+```
+
+Writes `data/results/final_comparison.json` and `data/results/final_comparison.md`: v1/v2 on
+the Checkpoint 4 first App 440 set (44% / 58%) and second set (54% / 64%), the Checkpoint 5
+App 440 rerun with v3, v3/v4 on App 440 and App 730, and the differences between the two
+Checkpoint 4 sets (shared review IDs, thumbs balance, reference sentiment mix, accuracy change).
+
+### 7. Clean-clone verification and evidence check
+
+```bash
+python -m steam_reviewer.clean_verify --branch main
+python -m steam_reviewer.evidence --branch main
+```
+
+`clean_verify` clones the branch into a temporary folder, builds a fresh virtual environment,
+installs the pinned requirements, runs steps 2-6 and writes
+`data/results/clean_clone_<date>_<sha>.log` (commit it). `evidence` writes
+`data/results/evidence_manifest.json` with each evidence file's sha256 and last commit, and
+fails if HEAD is not on `main`: merge the submission branch into `main` before quoting the
+Submission Commit.
+
+### LLM comparison: deferred
+
+No LLM labeler was run. `steam_reviewer/model_label.py` (OpenAI-compatible) and
+`steam_reviewer/budget.py` (request/token/cost estimate) exist but need an API key and a
+budget. If one is run later, use a named model, label the same reference CSVs without editing
+them, and add it as a separate row in the consolidated table.
+
+### Troubleshooting
+
+- `ModuleNotFoundError: steam_reviewer`: run commands from the repository root.
+- PowerShell refuses `Activate.ps1`: `Set-ExecutionPolicy -Scope Process RemoteSigned`.
+- `holdout --mode first` refuses to run: the first result is frozen on purpose; use `--mode rerun`.
+- `KeyError: 'recommendation_id'` on a CSV saved by Excel: the file has a byte-order mark;
+  `final_eval` reads it with `utf-8-sig`, other modules expect plain UTF-8.
