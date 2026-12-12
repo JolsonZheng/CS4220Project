@@ -27,7 +27,7 @@ from pathlib import Path
 
 RESULTS_DIR = Path("data/results")
 
-# The README's "Reproduce the Checkpoint 5 results" commands, in order. Each must exit 0.
+# Offline README workflows; each must exit 0. No live Steam requests.
 README_COMMANDS = (
     ("pytest", ["-m", "pytest", "-q"]),
     ("440 reference check", ["-m", "steam_reviewer.holdout", "440", "--mode", "check",
@@ -53,6 +53,15 @@ README_COMMANDS = (
     ("provenance", ["-m", "steam_reviewer.final_eval", "provenance",
                     "--out", "data/results/data_provenance.json"]),
     ("consolidate", ["-m", "steam_reviewer.final_eval", "consolidate"]),
+    ("CP4 first set", ["-m", "steam_reviewer.final_eval", "evaluate",
+                       "data/manual/440_ai_assisted_reference_50.csv", "--methods", "v1", "v2",
+                       "--out", "data/results/440_cp4_first_reproduced.json"]),
+    ("CP4 second set", ["-m", "steam_reviewer.final_eval", "evaluate",
+                        "data/manual/440_manual_verified_second_50.csv", "--methods", "v1", "v2",
+                        "--out", "data/results/440_cp4_second_reproduced.json"]),
+    ("matched time window", ["scripts/cp6_matched_window.py"]),
+    ("saved game comparison", ["-m", "steam_reviewer.compare", "440", "730"]),
+    ("saved daily trends", ["-m", "steam_reviewer.trends", "440", "--frequency", "D", "--min-reviews", "10"]),
 )
 
 

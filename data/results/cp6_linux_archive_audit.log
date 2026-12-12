@@ -1,0 +1,694 @@
+Run UTC: 2026-12-12T04:33:22.332510+00:00
+Source: extracted CS4220_Final.zip (user-reported checkpoint6 HEAD 046a803cffa99d2d013eb7e16ba6037e64c8d85d) plus README, dependency pin, filename, and verification-helper corrections.
+Archive SHA256: 8bfa3085edf4175e4e1fc595feb263d6809d89188edc564a2cb2bfda61311b7a
+Environment: Linux x86_64, Python 3.13.5
+Existing environment; NOT a fresh venv or git clone. No Steam requests.
+numpy==2.3.5
+pandas==2.2.3
+requests==2.32.5
+pytest==9.0.2
+
+## pytest
+python -m pytest -q
+exit: 0
+........................................................................ [ 36%]
+........................................................................ [ 72%]
+......................................................                   [100%]
+198 passed in 1.95s
+
+
+## 440 reference check
+python -m steam_reviewer.holdout 440 --mode check --holdout-file data/manual/440_manual_verified_second_50_updated.csv
+exit: 0
+{
+  "ok": true,
+  "problems": [],
+  "balance": {
+    "n_reviews": 50,
+    "n_human": 50,
+    "thumbs_up": 48,
+    "thumbs_down": 2,
+    "median_length": 17.5,
+    "long_reviews": 25,
+    "true_sentiment_counts": {
+      "positive": 33,
+      "negative": 3,
+      "mixed": 14
+    },
+    "overlap_with_dev": 0
+  }
+}
+
+
+## 730 v3/v4 reproduce
+python -m steam_reviewer.final_eval evaluate data/manual/730_cp5_reference_50_labeled.csv --out data/results/730_v3_v4_reproduced.json --expect data/results/730_cp5_v3_v4_comparison.json
+exit: 0
+Saved data/results/730_v3_v4_reproduced.json
+v3 {"n_reviews": 50, "sentiment_accuracy": 0.58, "praise_precision": 0.333, "praise_recall": 0.182, "complaint_precision": 0.857, "complaint_recall": 0.545}
+v4 {"n_reviews": 50, "sentiment_accuracy": 0.58, "praise_precision": 0.375, "praise_recall": 0.273, "complaint_precision": 0.857, "complaint_recall": 0.545}
+MATCH
+
+
+## 440 v3/v4 reproduce
+python -m steam_reviewer.final_eval evaluate data/manual/440_manual_verified_second_50_updated.csv --out data/results/440_v3_v4_reproduced.json
+exit: 0
+Saved data/results/440_v3_v4_reproduced.json
+v3 {"n_reviews": 50, "sentiment_accuracy": 0.66, "praise_precision": 0.75, "praise_recall": 0.125, "complaint_precision": 0.545, "complaint_recall": 0.75}
+v4 {"n_reviews": 50, "sentiment_accuracy": 0.66, "praise_precision": 0.8, "praise_recall": 0.5, "complaint_precision": 0.545, "complaint_recall": 0.75}
+
+
+## 730 overlap
+python -m steam_reviewer.final_eval overlap data/manual/730_cp5_reference_50_labeled.csv --raw-dir data/raw/730 --expect data/results/730_cp5_overlap.json
+exit: 0
+{
+  "reference_file": "data/manual/730_cp5_reference_50_labeled.csv",
+  "raw_dirs": [
+    "data/raw/730"
+  ],
+  "evaluation_reviews": 50,
+  "original_reviews": 200,
+  "overlapping_reviews": 0
+}
+MATCH
+
+
+## 440 CP6 reproduce
+python -m steam_reviewer.final_eval evaluate data/manual/440_manual_verified_second_50_updated.csv --methods v3 v4 v5 --out data/results/440_cp6_reproduced.json --expect data/results/440_cp6_comparison.json
+exit: 0
+Saved data/results/440_cp6_reproduced.json
+v3 {"n_reviews": 50, "sentiment_accuracy": 0.66, "praise_precision": 0.75, "praise_recall": 0.125, "complaint_precision": 0.545, "complaint_recall": 0.75}
+v4 {"n_reviews": 50, "sentiment_accuracy": 0.66, "praise_precision": 0.8, "praise_recall": 0.5, "complaint_precision": 0.545, "complaint_recall": 0.75}
+v5 {"n_reviews": 50, "sentiment_accuracy": 0.66, "praise_precision": 0.8, "praise_recall": 0.5, "complaint_precision": 0.545, "complaint_recall": 0.75}
+MATCH
+
+
+## 730 CP6 reproduce
+python -m steam_reviewer.final_eval evaluate data/manual/730_cp5_reference_50_labeled.csv --methods v3 v4 v5 --out data/results/730_cp6_reproduced.json --expect data/results/730_cp6_comparison.json
+exit: 0
+Saved data/results/730_cp6_reproduced.json
+v3 {"n_reviews": 50, "sentiment_accuracy": 0.58, "praise_precision": 0.333, "praise_recall": 0.182, "complaint_precision": 0.857, "complaint_recall": 0.545}
+v4 {"n_reviews": 50, "sentiment_accuracy": 0.58, "praise_precision": 0.375, "praise_recall": 0.273, "complaint_precision": 0.857, "complaint_recall": 0.545}
+v5 {"n_reviews": 50, "sentiment_accuracy": 0.58, "praise_precision": 0.375, "praise_recall": 0.273, "complaint_precision": 0.889, "complaint_recall": 0.727}
+MATCH
+
+
+## provenance
+python -m steam_reviewer.final_eval provenance --out data/results/data_provenance.json
+exit: 0
+Saved data/results/data_provenance.json
+440_dev_30: 30 reviews, 0 not found in committed raw pages
+440_first_50: 50 reviews, 0 not found in committed raw pages
+440_second_50: 50 reviews, 0 not found in committed raw pages
+440_second_50_updated: 50 reviews, 0 not found in committed raw pages
+730_cp5_50: 50 reviews, 0 not found in committed raw pages
+
+
+## consolidate
+python -m steam_reviewer.final_eval consolidate
+exit: 0
+Saved data/results/final_comparison.json
+Saved data/results/final_comparison.md
+| Set | Method | n | Sentiment acc. | Praise P | Praise R | Complaint P | Complaint R |
+|---|---|---|---|---|---|---|---|
+| CP4 first set (App 440) | v1 | 50 | 44.0% | 20.0% | 4.2% | - | 0.0% |
+| CP4 first set (App 440) | v2 | 50 | 58.0% | 37.5% | 25.0% | 75.0% | 30.0% |
+| CP4 second set (App 440) | v1 | 50 | 54.0% | 50.0% | 4.2% | - | 0.0% |
+| CP4 second set (App 440) | v2 | 50 | 64.0% | 57.1% | 16.7% | - | 0.0% |
+| CP5 rerun (App 440) | v1 | 50 | 54.0% | 50.0% | 4.2% | - | 0.0% |
+| CP5 rerun (App 440) | v2 | 50 | 64.0% | 57.1% | 16.7% | - | 0.0% |
+| CP5 rerun (App 440) | v3 | 50 | 66.0% | 75.0% | 12.5% | 54.5% | 75.0% |
+| CP5 v3/v4 (App 440, reproduced) | v3 | 50 | 66.0% | 75.0% | 12.5% | 54.5% | 75.0% |
+| CP5 v3/v4 (App 440, reproduced) | v4 | 50 | 66.0% | 80.0% | 50.0% | 54.5% | 75.0% |
+| CP6 v3/v4/v5 (App 440) | v3 | 50 | 66.0% | 75.0% | 12.5% | 54.5% | 75.0% |
+| CP6 v3/v4/v5 (App 440) | v4 | 50 | 66.0% | 80.0% | 50.0% | 54.5% | 75.0% |
+| CP6 v3/v4/v5 (App 440) | v5 | 50 | 66.0% | 80.0% | 50.0% | 54.5% | 75.0% |
+| CP6 v3/v4/v5 (App 730) | v3 | 50 | 58.0% | 33.3% | 18.2% | 85.7% | 54.5% |
+| CP6 v3/v4/v5 (App 730) | v4 | 50 | 58.0% | 37.5% | 27.3% | 85.7% | 54.5% |
+| CP6 v3/v4/v5 (App 730) | v5 | 50 | 58.0% | 37.5% | 27.3% | 88.9% | 72.7% |
+| CP5 v3/v4 (App 730) | v3 | 50 | 58.0% | 33.3% | 18.2% | 85.7% | 54.5% |
+| CP5 v3/v4 (App 730) | v4 | 50 | 58.0% | 37.5% | 27.3% | 85.7% | 54.5% |
+
+Checkpoint 4 first vs second App 440 set:
+- shared review IDs: 0
+- thumbs up/down: first {'up': 42, 'down': 8}, second {'up': 48, 'down': 2}
+- reference sentiments: first {'positive': 24, 'mixed': 19, 'negative': 7}, second {'positive': 33, 'mixed': 14, 'negative': 3}
+- accuracy change (second - first): {'v1': 0.1, 'v2': 0.06}
+
+
+
+## CP4 first set
+python -m steam_reviewer.final_eval evaluate data/manual/440_ai_assisted_reference_50.csv --methods v1 v2 --out data/results/440_cp4_first_reproduced.json
+exit: 0
+Saved data/results/440_cp4_first_reproduced.json
+v1 {"n_reviews": 50, "sentiment_accuracy": 0.44, "praise_precision": 0.2, "praise_recall": 0.042, "complaint_precision": null, "complaint_recall": 0.0}
+v2 {"n_reviews": 50, "sentiment_accuracy": 0.58, "praise_precision": 0.375, "praise_recall": 0.25, "complaint_precision": 0.75, "complaint_recall": 0.3}
+
+
+## CP4 second set
+python -m steam_reviewer.final_eval evaluate data/manual/440_manual_verified_second_50.csv --methods v1 v2 --out data/results/440_cp4_second_reproduced.json
+exit: 0
+Saved data/results/440_cp4_second_reproduced.json
+v1 {"n_reviews": 50, "sentiment_accuracy": 0.54, "praise_precision": 0.5, "praise_recall": 0.042, "complaint_precision": null, "complaint_recall": 0.0}
+v2 {"n_reviews": 50, "sentiment_accuracy": 0.64, "praise_precision": 0.571, "praise_recall": 0.167, "complaint_precision": null, "complaint_recall": 0.0}
+
+
+## matched time window
+python scripts/cp6_matched_window.py
+exit: 0
+{
+  "model": "v5",
+  "start_utc": "2026-12-08T06:56:51+00:00",
+  "end_utc": "2026-12-12T03:21:41+00:00",
+  "method": "Inclusive intersection of observed creation timestamp ranges; frozen exported predictions; no new inference.",
+  "games": {
+    "440": {
+      "original_count": 429,
+      "excluded_count": 164,
+      "n_reviews": 265,
+      "recommended_count": 257,
+      "recommended_pct": 96.981,
+      "median_playtime_h": 61.55,
+      "median_review_length": 22,
+      "sentiment_counts": {
+        "mixed": 113,
+        "negative": 7,
+        "positive": 145
+      },
+      "sentiment_pct": {
+        "mixed": 42.642,
+        "negative": 2.642,
+        "positive": 54.717
+      },
+      "praise": {
+        "audio": {
+          "count": 1,
+          "pct": 0.377
+        },
+        "bugs": {
+          "count": 1,
+          "pct": 0.377
+        },
+        "content_length": {
+          "count": 3,
+          "pct": 1.132
+        },
+        "developer_support": {
+          "count": 5,
+          "pct": 1.887
+        },
+        "difficulty": {
+          "count": 3,
+          "pct": 1.132
+        },
+        "gameplay": {
+          "count": 62,
+          "pct": 23.396
+        },
+        "graphics": {
+          "count": 2,
+          "pct": 0.755
+        },
+        "multiplayer": {
+          "count": 18,
+          "pct": 6.792
+        },
+        "performance": {
+          "count": 4,
+          "pct": 1.509
+        },
+        "price_value": {
+          "count": 6,
+          "pct": 2.264
+        },
+        "story": {
+          "count": 5,
+          "pct": 1.887
+        }
+      },
+      "complaints": {
+        "developer_support": {
+          "count": 4,
+          "pct": 1.509
+        },
+        "gameplay": {
+          "count": 1,
+          "pct": 0.377
+        },
+        "monetization": {
+          "count": 1,
+          "pct": 0.377
+        },
+        "multiplayer": {
+          "count": 3,
+          "pct": 1.132
+        }
+      }
+    },
+    "730": {
+      "original_count": 999,
+      "excluded_count": 5,
+      "n_reviews": 994,
+      "recommended_count": 779,
+      "recommended_pct": 78.37,
+      "median_playtime_h": 221.65,
+      "median_review_length": 14.0,
+      "sentiment_counts": {
+        "mixed": 515,
+        "negative": 117,
+        "positive": 362
+      },
+      "sentiment_pct": {
+        "mixed": 51.811,
+        "negative": 11.771,
+        "positive": 36.419
+      },
+      "praise": {
+        "audio": {
+          "count": 5,
+          "pct": 0.503
+        },
+        "bugs": {
+          "count": 1,
+          "pct": 0.101
+        },
+        "content_length": {
+          "count": 7,
+          "pct": 0.704
+        },
+        "developer_support": {
+          "count": 18,
+          "pct": 1.811
+        },
+        "difficulty": {
+          "count": 15,
+          "pct": 1.509
+        },
+        "gameplay": {
+          "count": 109,
+          "pct": 10.966
+        },
+        "graphics": {
+          "count": 6,
+          "pct": 0.604
+        },
+        "monetization": {
+          "count": 9,
+          "pct": 0.905
+        },
+        "multiplayer": {
+          "count": 38,
+          "pct": 3.823
+        },
+        "performance": {
+          "count": 22,
+          "pct": 2.213
+        },
+        "price_value": {
+          "count": 12,
+          "pct": 1.207
+        },
+        "story": {
+          "count": 2,
+          "pct": 0.201
+        }
+      },
+      "complaints": {
+        "audio": {
+          "count": 1,
+          "pct": 0.101
+        },
+        "bugs": {
+          "count": 5,
+          "pct": 0.503
+        },
+        "content_length": {
+          "count": 8,
+          "pct": 0.805
+        },
+        "developer_support": {
+          "count": 22,
+          "pct": 2.213
+        },
+        "difficulty": {
+          "count": 6,
+          "pct": 0.604
+        },
+        "gameplay": {
+          "count": 11,
+          "pct": 1.107
+        },
+        "graphics": {
+          "count": 1,
+          "pct": 0.101
+        },
+        "monetization": {
+          "count": 10,
+          "pct": 1.006
+        },
+        "multiplayer": {
+          "count": 109,
+          "pct": 10.966
+        },
+        "performance": {
+          "count": 2,
+          "pct": 0.201
+        },
+        "price_value": {
+          "count": 10,
+          "pct": 1.006
+        },
+        "story": {
+          "count": 2,
+          "pct": 0.201
+        }
+      }
+    }
+  }
+}
+
+
+## saved game comparison
+python -m steam_reviewer.compare 440 730
+exit: 0
+{
+  "appids": [
+    440,
+    730
+  ],
+  "games": {
+    "440": {
+      "review_statistics": {
+        "n_reviews": 200,
+        "pct_positive": 92.5,
+        "median_playtime_at_review_h": 62.55499999999999,
+        "median_review_length": 25,
+        "first_review": "2026-10-09T09:01:47+00:00",
+        "last_review": "2026-10-11T14:04:47+00:00"
+      },
+      "methods": {
+        "v1": {
+          "predicted_sentiment": {
+            "positive": 57,
+            "negative": 6,
+            "mixed": 137
+          },
+          "sentiment_coverage": 0.315,
+          "theme_coverage": 0.105,
+          "top_praise": {
+            "performance": 5,
+            "difficulty": 3,
+            "content_length": 1,
+            "developer_support": 1,
+            "gameplay": 1,
+            "monetization": 1,
+            "multiplayer": 1
+          },
+          "top_complaints": {
+            "bugs": 1
+          },
+          "theme_mentions": {
+            "content_length": 7,
+            "difficulty": 5,
+            "performance": 5,
+            "developer_support": 2,
+            "multiplayer": 2,
+            "bugs": 1,
+            "gameplay": 1,
+            "monetization": 1,
+            "price_value": 1
+          },
+          "agreement_with_steam": {
+            "n_reviews": 200,
+            "n_label_errors": 0,
+            "n_mixed": 137,
+            "polar_agreement": 0.889
+          }
+        },
+        "v2": {
+          "predicted_sentiment": {
+            "positive": 90,
+            "negative": 16,
+            "mixed": 94
+          },
+          "sentiment_coverage": 0.53,
+          "theme_coverage": 0.25,
+          "top_praise": {
+            "multiplayer": 7,
+            "performance": 7,
+            "developer_support": 6,
+            "price_value": 5,
+            "monetization": 4,
+            "difficulty": 3,
+            "content_length": 2,
+            "gameplay": 2,
+            "story": 2
+          },
+          "top_complaints": {
+            "multiplayer": 7,
+            "developer_support": 4,
+            "content_length": 3,
+            "bugs": 1,
+            "difficulty": 1,
+            "gameplay": 1,
+            "graphics": 1,
+            "performance": 1
+          },
+          "theme_mentions": {
+            "multiplayer": 17,
+            "developer_support": 13,
+            "performance": 8,
+            "content_length": 7,
+            "price_value": 7,
+            "difficulty": 5,
+            "gameplay": 4,
+            "monetization": 4,
+            "story": 3,
+            "bugs": 1,
+            "graphics": 1
+          },
+          "agreement_with_steam": {
+            "n_reviews": 200,
+            "n_label_errors": 0,
+            "n_mixed": 94,
+            "polar_agreement": 0.896
+          }
+        }
+      }
+    },
+    "730": {
+      "review_statistics": {
+        "n_reviews": 200,
+        "pct_positive": 88.5,
+        "median_playtime_at_review_h": 610.9549999999999,
+        "median_review_length": 26,
+        "first_review": "2026-11-08T18:25:48+00:00",
+        "last_review": "2026-11-08T23:01:07+00:00"
+      },
+      "methods": {
+        "v1": {
+          "predicted_sentiment": {
+            "positive": 33,
+            "negative": 1,
+            "mixed": 166
+          },
+          "sentiment_coverage": 0.17,
+          "theme_coverage": 0.08,
+          "top_praise": {
+            "bugs": 1,
+            "content_length": 1,
+            "multiplayer": 1,
+            "price_value": 1
+          },
+          "top_complaints": {},
+          "theme_mentions": {
+            "content_length": 5,
+            "price_value": 4,
+            "gameplay": 3,
+            "multiplayer": 3,
+            "bugs": 2,
+            "story": 2,
+            "difficulty": 1
+          },
+          "agreement_with_steam": {
+            "n_reviews": 200,
+            "n_label_errors": 0,
+            "n_mixed": 166,
+            "polar_agreement": 0.882
+          }
+        },
+        "v2": {
+          "predicted_sentiment": {
+            "positive": 70,
+            "negative": 10,
+            "mixed": 120
+          },
+          "sentiment_coverage": 0.4,
+          "theme_coverage": 0.225,
+          "top_praise": {
+            "multiplayer": 4,
+            "content_length": 2,
+            "developer_support": 2,
+            "gameplay": 2,
+            "audio": 1,
+            "difficulty": 1
+          },
+          "top_complaints": {
+            "multiplayer": 11,
+            "price_value": 2,
+            "bugs": 1,
+            "developer_support": 1
+          },
+          "theme_mentions": {
+            "multiplayer": 26,
+            "difficulty": 6,
+            "gameplay": 6,
+            "content_length": 5,
+            "developer_support": 5,
+            "price_value": 5,
+            "bugs": 2,
+            "story": 2,
+            "audio": 1
+          },
+          "agreement_with_steam": {
+            "n_reviews": 200,
+            "n_label_errors": 0,
+            "n_mixed": 120,
+            "polar_agreement": 0.938
+          }
+        }
+      }
+    }
+  },
+  "second_minus_first": {
+    "steam_recommendation_percentage_points": -4.0,
+    "median_playtime_at_review_hours": 548.4,
+    "median_review_length_characters": 1,
+    "sample_review_count": 0
+  },
+  "limitations": "These are saved convenience samples, which can differ in size and date range. Keyword sentiment is a prediction; Steam thumbs-up is a separate author signal. Cross-game sentiment accuracy requires reference labels for each game."
+}
+
+Saved: data/results/440_vs_730_comparison.json
+
+
+## saved daily trends
+python -m steam_reviewer.trends 440 --frequency D --min-reviews 10
+exit: 0
+{
+  "appid": 440,
+  "method": "v2",
+  "frequency": "D",
+  "min_reviews_per_window": 10,
+  "n_reviews": 200,
+  "windows": [
+    {
+      "period_start_utc": "2026-10-09",
+      "n_reviews": 50,
+      "sufficient_sample": true,
+      "pct_steam_recommended": 90.0,
+      "predicted_sentiment": {
+        "positive": 22,
+        "negative": 2,
+        "mixed": 26
+      },
+      "theme_mentions": {
+        "gameplay": 2,
+        "performance": 3,
+        "price_value": 2,
+        "multiplayer": 3,
+        "developer_support": 6
+      },
+      "theme_mention_pct": {
+        "gameplay": 4.0,
+        "performance": 6.0,
+        "price_value": 4.0,
+        "multiplayer": 6.0,
+        "developer_support": 12.0
+      }
+    },
+    {
+      "period_start_utc": "2026-10-10",
+      "n_reviews": 104,
+      "sufficient_sample": true,
+      "pct_steam_recommended": 96.2,
+      "predicted_sentiment": {
+        "positive": 51,
+        "negative": 9,
+        "mixed": 44
+      },
+      "theme_mentions": {
+        "gameplay": 2,
+        "story": 3,
+        "graphics": 1,
+        "performance": 5,
+        "bugs": 1,
+        "price_value": 4,
+        "content_length": 3,
+        "multiplayer": 8,
+        "difficulty": 4,
+        "monetization": 4,
+        "developer_support": 5
+      },
+      "theme_mention_pct": {
+        "gameplay": 1.9,
+        "story": 2.9,
+        "graphics": 1.0,
+        "performance": 4.8,
+        "bugs": 1.0,
+        "price_value": 3.8,
+        "content_length": 2.9,
+        "multiplayer": 7.7,
+        "difficulty": 3.8,
+        "monetization": 3.8,
+        "developer_support": 4.8
+      }
+    },
+    {
+      "period_start_utc": "2026-10-11",
+      "n_reviews": 46,
+      "sufficient_sample": true,
+      "pct_steam_recommended": 87.0,
+      "predicted_sentiment": {
+        "positive": 17,
+        "negative": 5,
+        "mixed": 24
+      },
+      "theme_mentions": {
+        "price_value": 1,
+        "content_length": 4,
+        "multiplayer": 6,
+        "difficulty": 1,
+        "developer_support": 2
+      },
+      "theme_mention_pct": {
+        "price_value": 2.2,
+        "content_length": 8.7,
+        "multiplayer": 13.0,
+        "difficulty": 2.2,
+        "developer_support": 4.3
+      }
+    }
+  ],
+  "first_to_last_sufficient_window": {
+    "from_period": "2026-10-09",
+    "to_period": "2026-10-11",
+    "steam_recommended_percentage_point_change": -3.0,
+    "theme_mention_percentage_point_change": {
+      "gameplay": -4.0,
+      "performance": -6.0,
+      "price_value": -1.8,
+      "content_length": 8.7,
+      "multiplayer": 7.0,
+      "difficulty": 2.2,
+      "developer_support": -7.7
+    }
+  },
+  "limitations": "Convenience sample from saved Steam pages; windows are UTC review creation dates. No patch attribution or population-level inference; small windows are flagged."
+}
+Saved data/results/440_trends_d.json
+
+
+All offline commands exited 0.
+
+Web smoke test: python -m steam_reviewer.web --port 18501
+GET / -> HTTP 200; title found.
