@@ -1,0 +1,210 @@
+{
+  "model": "v5",
+  "start_utc": "2026-12-08T06:56:51+00:00",
+  "end_utc": "2026-12-12T03:21:41+00:00",
+  "method": "Inclusive intersection of observed creation timestamp ranges; frozen exported predictions; no new inference.",
+  "games": {
+    "440": {
+      "original_count": 429,
+      "excluded_count": 164,
+      "n_reviews": 265,
+      "recommended_count": 257,
+      "recommended_pct": 96.981,
+      "median_playtime_h": 61.55,
+      "median_review_length": 22,
+      "sentiment_counts": {
+        "mixed": 113,
+        "negative": 7,
+        "positive": 145
+      },
+      "sentiment_pct": {
+        "mixed": 42.642,
+        "negative": 2.642,
+        "positive": 54.717
+      },
+      "praise": {
+        "audio": {
+          "count": 1,
+          "pct": 0.377
+        },
+        "bugs": {
+          "count": 1,
+          "pct": 0.377
+        },
+        "content_length": {
+          "count": 3,
+          "pct": 1.132
+        },
+        "developer_support": {
+          "count": 5,
+          "pct": 1.887
+        },
+        "difficulty": {
+          "count": 3,
+          "pct": 1.132
+        },
+        "gameplay": {
+          "count": 62,
+          "pct": 23.396
+        },
+        "graphics": {
+          "count": 2,
+          "pct": 0.755
+        },
+        "multiplayer": {
+          "count": 18,
+          "pct": 6.792
+        },
+        "performance": {
+          "count": 4,
+          "pct": 1.509
+        },
+        "price_value": {
+          "count": 6,
+          "pct": 2.264
+        },
+        "story": {
+          "count": 5,
+          "pct": 1.887
+        }
+      },
+      "complaints": {
+        "developer_support": {
+          "count": 4,
+          "pct": 1.509
+        },
+        "gameplay": {
+          "count": 1,
+          "pct": 0.377
+        },
+        "monetization": {
+          "count": 1,
+          "pct": 0.377
+        },
+        "multiplayer": {
+          "count": 3,
+          "pct": 1.132
+        }
+      }
+    },
+    "730": {
+      "original_count": 999,
+      "excluded_count": 5,
+      "n_reviews": 994,
+      "recommended_count": 779,
+      "recommended_pct": 78.37,
+      "median_playtime_h": 221.65,
+      "median_review_length": 14.0,
+      "sentiment_counts": {
+        "mixed": 515,
+        "negative": 117,
+        "positive": 362
+      },
+      "sentiment_pct": {
+        "mixed": 51.811,
+        "negative": 11.771,
+        "positive": 36.419
+      },
+      "praise": {
+        "audio": {
+          "count": 5,
+          "pct": 0.503
+        },
+        "bugs": {
+          "count": 1,
+          "pct": 0.101
+        },
+        "content_length": {
+          "count": 7,
+          "pct": 0.704
+        },
+        "developer_support": {
+          "count": 18,
+          "pct": 1.811
+        },
+        "difficulty": {
+          "count": 15,
+          "pct": 1.509
+        },
+        "gameplay": {
+          "count": 109,
+          "pct": 10.966
+        },
+        "graphics": {
+          "count": 6,
+          "pct": 0.604
+        },
+        "monetization": {
+          "count": 9,
+          "pct": 0.905
+        },
+        "multiplayer": {
+          "count": 38,
+          "pct": 3.823
+        },
+        "performance": {
+          "count": 22,
+          "pct": 2.213
+        },
+        "price_value": {
+          "count": 12,
+          "pct": 1.207
+        },
+        "story": {
+          "count": 2,
+          "pct": 0.201
+        }
+      },
+      "complaints": {
+        "audio": {
+          "count": 1,
+          "pct": 0.101
+        },
+        "bugs": {
+          "count": 5,
+          "pct": 0.503
+        },
+        "content_length": {
+          "count": 8,
+          "pct": 0.805
+        },
+        "developer_support": {
+          "count": 22,
+          "pct": 2.213
+        },
+        "difficulty": {
+          "count": 6,
+          "pct": 0.604
+        },
+        "gameplay": {
+          "count": 11,
+          "pct": 1.107
+        },
+        "graphics": {
+          "count": 1,
+          "pct": 0.101
+        },
+        "monetization": {
+          "count": 10,
+          "pct": 1.006
+        },
+        "multiplayer": {
+          "count": 109,
+          "pct": 10.966
+        },
+        "performance": {
+          "count": 2,
+          "pct": 0.201
+        },
+        "price_value": {
+          "count": 10,
+          "pct": 1.006
+        },
+        "story": {
+          "count": 2,
+          "pct": 0.201
+        }
+      }
+    }
+  }
+}
