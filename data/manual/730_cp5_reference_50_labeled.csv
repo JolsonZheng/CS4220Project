@@ -1,65 +1,65 @@
 ﻿recommendation_id,review_text,voted_up,sentiment,praise,complaints,label_source,notes
-240732751,very goated game...unplayable without prime tho!,TRUE,mixed,gameplay,monetization,human,Praises the game but says Prime is required to play properly.
-240732443,Good game,TRUE,positive,gameplay,,human,Brief general approval; gameplay theme is inferred.
-240732316,ass game but i love it,TRUE,mixed,,,human,Explicit criticism alongside affection; no specific theme stated.
-240732169,.,TRUE,mixed,,,human,Only punctuation; sentiment cannot be inferred from text.
+240732751,very goated game...unplayable without prime tho!,TRUE,mixed,gameplay,monetization,ai_assisted,Praises the game but says Prime is required to play properly.
+240732443,Good game,TRUE,positive,gameplay,,ai_assisted,Brief general approval; gameplay theme is inferred.
+240732316,ass game but i love it,TRUE,mixed,,,ai_assisted,Explicit criticism alongside affection; no specific theme stated.
+240732169,.,TRUE,mixed,,,ai_assisted,Only punctuation; sentiment cannot be inferred from text.
 240732141,"good
-",TRUE,positive,,,human,Brief approval without a specific praised aspect.
-240731933,Game is Shit,TRUE,negative,,,human,Explicitly criticizes the game despite the Steam thumbs-up.
-240731793,Its no toxic,TRUE,positive,multiplayer,,human,Says the experience is not toxic; multiplayer theme is contextual.
+",TRUE,positive,,,ai_assisted,Brief approval without a specific praised aspect.
+240731933,Game is Shit,TRUE,negative,,,ai_assisted,Explicitly criticizes the game despite the Steam thumbs-up.
+240731793,Its no toxic,TRUE,positive,multiplayer,,ai_assisted,Says the experience is not toxic; multiplayer theme is contextual.
 240731579,"old acc had 3k+ hours and can easily say i love this game. great game interms of gameplay , getting yelled at by russains and swedish people was fun for 10 years 
 
-",TRUE,positive,gameplay;multiplayer,,human,Praises gameplay and recalls enjoying multiplayer interactions.
-240731250,worst game not worth of your life,TRUE,negative,,,human,Explicitly negative despite Steam thumbs-up.
+",TRUE,positive,gameplay;multiplayer,,ai_assisted,Praises gameplay and recalls enjoying multiplayer interactions.
+240731250,worst game not worth of your life,TRUE,negative,,,ai_assisted,Explicitly negative despite Steam thumbs-up.
 240731220,"grew up playing Cs source on my cousin's laptop 
 Bought Prime 5 days ago thinking I'd get rich from skin drops.
  Still broke & Jobless
-Now considering becoming a CS2 content creator to recover my losses. 10/10, Love you Valve and Gaben",TRUE,mixed,,monetization,human,Affection and a 10/10 rating alongside joking financial loss from Prime/skins; likely humorous.
-240731027,SUPER,TRUE,positive,,,human,General exclamation of approval; specific theme not identifiable.
-240730474,noice,TRUE,positive,,,human,Positive slang; no particular aspect mentioned.
-240729929,Mark,TRUE,mixed,,,human,A name only; no review sentiment discernible.
-240729921,gambling make me happy,TRUE,positive,monetization,,human,States enjoyment of gambling; does not establish a complaint.
-240729825,PEAK,TRUE,positive,,,human,Strong approval slang; no specific theme stated.
-240729660,dawdwaf,TRUE,mixed,,,human,Uninterpretable text; no defensible sentiment label.
-240729334,nice game gg,TRUE,positive,,,human,Simple game praise without a distinct theme.
-240729271,I regret every hour in CS2,TRUE,negative,,,human,Explicit regret about time played despite Steam thumbs-up.
-240729144,very good game,TRUE,positive,,,human,General approval without a distinct theme.
-240728939,GIVE ME BLUE GEM,TRUE,mixed,,,human,Requests a blue gem skin; no clear positive or negative judgment.
-240728618,nice game,TRUE,positive,,,human,Brief praise without an identifiable aspect.
+Now considering becoming a CS2 content creator to recover my losses. 10/10, Love you Valve and Gaben",TRUE,mixed,,monetization,ai_assisted,Affection and a 10/10 rating alongside joking financial loss from Prime/skins; likely humorous.
+240731027,SUPER,TRUE,positive,,,ai_assisted,General exclamation of approval; specific theme not identifiable.
+240730474,noice,TRUE,positive,,,ai_assisted,Positive slang; no particular aspect mentioned.
+240729929,Mark,TRUE,mixed,,,ai_assisted,A name only; no review sentiment discernible.
+240729921,gambling make me happy,TRUE,positive,monetization,,ai_assisted,States enjoyment of gambling; does not establish a complaint.
+240729825,PEAK,TRUE,positive,,,ai_assisted,Strong approval slang; no specific theme stated.
+240729660,dawdwaf,TRUE,mixed,,,ai_assisted,Uninterpretable text; no defensible sentiment label.
+240729334,nice game gg,TRUE,positive,,,ai_assisted,Simple game praise without a distinct theme.
+240729271,I regret every hour in CS2,TRUE,negative,,,ai_assisted,Explicit regret about time played despite Steam thumbs-up.
+240729144,very good game,TRUE,positive,,,ai_assisted,General approval without a distinct theme.
+240728939,GIVE ME BLUE GEM,TRUE,mixed,,,ai_assisted,Requests a blue gem skin; no clear positive or negative judgment.
+240728618,nice game,TRUE,positive,,,ai_assisted,Brief praise without an identifiable aspect.
 240728470,"its fun hard if u like guns good game to try out
-",TRUE,positive,gameplay;difficulty,,human,"Calls it fun and hard; difficulty appears descriptive, not explicitly criticized."
+",TRUE,positive,gameplay;difficulty,,ai_assisted,"Calls it fun and hard; difficulty appears descriptive, not explicitly criticized."
 240727821,"ggwp
-",TRUE,positive,multiplayer,,human,Positive gaming shorthand; multiplayer inferred weakly and should be reviewed.
-240727627,W,TRUE,positive,,,human,"Positive slang, without a specific aspect."
-240726851,This game will suck you in. I cant stop if i wanted too,TRUE,positive,gameplay,,human,"Engaging, addictive experience expressed positively."
-240732765,Cases and Keys are irresistible. don't tell my Fiance ;),FALSE,mixed,monetization,,human,"Cases and keys described as irresistible; playful but potentially compulsive, not a clear complaint."
-240732103,"With the shier amount of hackers in the game i wash that every single one of them burns in hell, gets boiled alive, skinned and raped alive and then gets rolled in salt. i hope that valve has proper anticheat and until then i wish for every person who ever worked on this game gets their libs ripped off and then gets forced to eat them, i have never experienced a game so trash and so annoying as cs2, every hacker deserves to die.",FALSE,negative,,multiplayer;developer_support,human,"Strongly criticizes hackers, anti-cheat and the game; abusive threats are not endorsed."
-240730296,dis game saucks dsivck,FALSE,negative,,,human,Spelling-distorted direct insult toward the game.
+",TRUE,positive,multiplayer,,ai_assisted,Positive gaming shorthand; multiplayer inferred weakly and should be reviewed.
+240727627,W,TRUE,positive,,,ai_assisted,"Positive slang, without a specific aspect."
+240726851,This game will suck you in. I cant stop if i wanted too,TRUE,positive,gameplay,,ai_assisted,"Engaging, addictive experience expressed positively."
+240732765,Cases and Keys are irresistible. don't tell my Fiance ;),FALSE,mixed,monetization,,ai_assisted,"Cases and keys described as irresistible; playful but potentially compulsive, not a clear complaint."
+240732103,"With the shier amount of hackers in the game i wash that every single one of them burns in hell, gets boiled alive, skinned and raped alive and then gets rolled in salt. i hope that valve has proper anticheat and until then i wish for every person who ever worked on this game gets their libs ripped off and then gets forced to eat them, i have never experienced a game so trash and so annoying as cs2, every hacker deserves to die.",FALSE,negative,,multiplayer;developer_support,ai_assisted,"Strongly criticizes hackers, anti-cheat and the game; abusive threats are not endorsed."
+240730296,dis game saucks dsivck,FALSE,negative,,,ai_assisted,Spelling-distorted direct insult toward the game.
 240729679,"fuck russian not go b blyat
-",FALSE,negative,,,human,"Negative or hostile expression, but game-specific target is unclear."
-240728311,Yarrak gibi oyun Allah belasını versin.,FALSE,negative,,,human,Turkish expression strongly condemns the game; translation-dependent.
-240726778,"Not good game, it makes me want to pluck all my ass hair",FALSE,negative,,,human,Direct negative assessment of the game.
-240725989,would be decent if players werent assholes,FALSE,mixed,,multiplayer,human,Says the game could be decent but criticizes the players.
-240725724,FREE BRAIN DAMAGE GAME SINCE 2O12,FALSE,negative,,,human,"Metaphorical negative judgment, no specific cause identified."
-240724712,ban cheaters please,FALSE,negative,,multiplayer;developer_support,human,Requests action against cheaters; criticism of multiplayer integrity and enforcement.
-240724511,how do people play this game when almost every match is with a cheater and for some reason always on enemy side none of the matches with cheaters were vac lived not even with blatant cheaters.,FALSE,negative,,multiplayer;developer_support,human,Describes pervasive cheating and ineffective VAC enforcement.
+",FALSE,negative,,,ai_assisted,"Negative or hostile expression, but game-specific target is unclear."
+240728311,Yarrak gibi oyun Allah belasını versin.,FALSE,negative,,,ai_assisted,Turkish expression strongly condemns the game; translation-dependent.
+240726778,"Not good game, it makes me want to pluck all my ass hair",FALSE,negative,,,ai_assisted,Direct negative assessment of the game.
+240725989,would be decent if players werent assholes,FALSE,mixed,,multiplayer,ai_assisted,Says the game could be decent but criticizes the players.
+240725724,FREE BRAIN DAMAGE GAME SINCE 2O12,FALSE,negative,,,ai_assisted,"Metaphorical negative judgment, no specific cause identified."
+240724712,ban cheaters please,FALSE,negative,,multiplayer;developer_support,ai_assisted,Requests action against cheaters; criticism of multiplayer integrity and enforcement.
+240724511,how do people play this game when almost every match is with a cheater and for some reason always on enemy side none of the matches with cheaters were vac lived not even with blatant cheaters.,FALSE,negative,,multiplayer;developer_support,ai_assisted,Describes pervasive cheating and ineffective VAC enforcement.
 240722863,"Cheating is allowed, and there are absolutely no consequences for it. Playing this game feels like stepping out onto the streets of a country ruled by anarchy.
 
 Were you incredibly lucky and didn't encounter a cheater in your match? Well, say hello to the smurfs instead. You'll never get to play against people who are actually at your skill level.
 
-If you're reading this, I'm begging you: For your own sake, stay away from this game. Play its alternatives instead.",FALSE,negative,,multiplayer;difficulty;developer_support,human,"Complains about cheaters, smurfs, unfair skill matching and missing enforcement."
-240719513,i dont wanna play,FALSE,negative,,,human,Does not want to play; no explicit theme.
-240719026,g,FALSE,mixed,,,human,"Single letter, uninterpretable; Steam negative vote is not a text label."
+If you're reading this, I'm begging you: For your own sake, stay away from this game. Play its alternatives instead.",FALSE,negative,,multiplayer;difficulty;developer_support,ai_assisted,"Complains about cheaters, smurfs, unfair skill matching and missing enforcement."
+240719513,i dont wanna play,FALSE,negative,,,ai_assisted,Does not want to play; no explicit theme.
+240719026,g,FALSE,mixed,,,ai_assisted,"Single letter, uninterpretable; Steam negative vote is not a text label."
 240718751,"Trash game
-Full of cheaters",FALSE,negative,,multiplayer,human,Directly criticizes game and cheating.
-240717386,stop banning people for headshot only scout play.  youll get banned in this game for being good and the cheaters get left alone.  VAC is absolutely broken as this game usually is and banned me live for 31 days.  this game can kick rocks.,FALSE,negative,,developer_support;multiplayer,human,"Criticizes penalties for legitimate players, unchecked cheaters, and broken VAC."
-240714878,gunwo,FALSE,mixed,,,human,Uninterpretable word; no supported sentiment or theme.
-240713489,cheaters everywhere,FALSE,negative,,multiplayer,human,Reports pervasive cheating.
-240712851,if ur a girl and u ace they will votekick,FALSE,negative,,multiplayer,human,Reports gender-targeted vote-kicking after doing well.
-240712456,niggers niggers niggers fuk niggers i hate niggers when i play game i hate niggers when i dont play game i hate niggers,FALSE,mixed,,,human,"Contains hateful slurs directed at people, with no clear evaluation of the game; flag for human review."
-240710205,.,FALSE,mixed,,,human,Only punctuation; sentiment cannot be inferred.
-240710181,"Many cheaters and Valve doing absolutely nothing, just  adding more and more unnecessary things to the game. And you   can get a Vac cooldown(31 days +) for no reason just like I did.",FALSE,negative,,multiplayer;developer_support,human,"Complains about cheating, apparent developer inaction, unnecessary changes and VAC cooldown."
-240708271,hell game,FALSE,negative,,,human,General negative epithet without a specific aspect.
-240707631,All it take to go up to 30k+ premier rating is just 3.99$ cheat. Unplayable,FALSE,negative,,multiplayer,human,Complains that cheap cheats distort competitive rankings.
-240705604,shi game,FALSE,negative,,,human,Brief slang-based criticism of the game.
-240704983,"Game's dogshit, it's essentially Counter-Strike with realism and a blue-haired corporate vibe to it even though it was made by a private company. I also just suck ass at it but it's not fun regardless. I suck at the other ones but at least they're fun and brought new things to the table. I've only played it as much as I have because of friends that play it. Also they got rid of official matchmaking for CS:GO and unlisted it and took away the achievements for it, very pro-player freedom of Valve to do :)",FALSE,negative,,gameplay;developer_support,human,"Criticizes gameplay and lack of enjoyment, and removal of CS:GO matchmaking/achievements."
+Full of cheaters",FALSE,negative,,multiplayer,ai_assisted,Directly criticizes game and cheating.
+240717386,stop banning people for headshot only scout play.  youll get banned in this game for being good and the cheaters get left alone.  VAC is absolutely broken as this game usually is and banned me live for 31 days.  this game can kick rocks.,FALSE,negative,,developer_support;multiplayer,ai_assisted,"Criticizes penalties for legitimate players, unchecked cheaters, and broken VAC."
+240714878,gunwo,FALSE,mixed,,,ai_assisted,Uninterpretable word; no supported sentiment or theme.
+240713489,cheaters everywhere,FALSE,negative,,multiplayer,ai_assisted,Reports pervasive cheating.
+240712851,if ur a girl and u ace they will votekick,FALSE,negative,,multiplayer,ai_assisted,Reports gender-targeted vote-kicking after doing well.
+240712456,niggers niggers niggers fuk niggers i hate niggers when i play game i hate niggers when i dont play game i hate niggers,FALSE,mixed,,,ai_assisted,"Contains hateful slurs directed at people, with no clear evaluation of the game; flag for human review."
+240710205,.,FALSE,mixed,,,ai_assisted,Only punctuation; sentiment cannot be inferred.
+240710181,"Many cheaters and Valve doing absolutely nothing, just  adding more and more unnecessary things to the game. And you   can get a Vac cooldown(31 days +) for no reason just like I did.",FALSE,negative,,multiplayer;developer_support,ai_assisted,"Complains about cheating, apparent developer inaction, unnecessary changes and VAC cooldown."
+240708271,hell game,FALSE,negative,,,ai_assisted,General negative epithet without a specific aspect.
+240707631,All it take to go up to 30k+ premier rating is just 3.99$ cheat. Unplayable,FALSE,negative,,multiplayer,ai_assisted,Complains that cheap cheats distort competitive rankings.
+240705604,shi game,FALSE,negative,,,ai_assisted,Brief slang-based criticism of the game.
+240704983,"Game's dogshit, it's essentially Counter-Strike with realism and a blue-haired corporate vibe to it even though it was made by a private company. I also just suck ass at it but it's not fun regardless. I suck at the other ones but at least they're fun and brought new things to the table. I've only played it as much as I have because of friends that play it. Also they got rid of official matchmaking for CS:GO and unlisted it and took away the achievements for it, very pro-player freedom of Valve to do :)",FALSE,negative,,gameplay;developer_support,ai_assisted,"Criticizes gameplay and lack of enjoyment, and removal of CS:GO matchmaking/achievements."

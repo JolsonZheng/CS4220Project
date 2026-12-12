@@ -76,7 +76,7 @@ REFERENCE_SETS = {
     "730_cp5_50": {
         "file": "data/manual/730_cp5_reference_50_labeled.csv",
         "raw_dirs": ["data/raw/730_cp5_positive/730", "data/raw/730_cp5_negative/730"],
-        "labels": "AI-assisted, then reviewed by the developer (Checkpoint 5).",
+        "labels": "AI-assisted (Checkpoint 5); not a blind human reference set.",
         "used_in": "data/results/730_cp5_v3_v4_comparison.json",
     },
 }
@@ -89,6 +89,8 @@ CONSOLIDATED_ROWS = (
      "440_second_50_updated"),
     ("CP5 v3/v4 (App 440, reproduced)", "data/results/440_v3_v4_reproduced.json",
      "440_second_50_updated"),
+    ("CP6 v3/v4/v5 (App 440)", "data/results/440_cp6_comparison.json", "440_second_50_updated"),
+    ("CP6 v3/v4/v5 (App 730)", "data/results/730_cp6_comparison.json", "730_cp5_50"),
     ("CP5 v3/v4 (App 730)", "data/results/730_cp5_v3_v4_comparison.json", "730_cp5_50"),
 )
 
@@ -148,6 +150,7 @@ def evaluate_reference(reference_path, methods=("v3", "v4")) -> dict:
             "methods": [METHOD_NAMES[m] for m in methods],
         },
         "detail": detail,
+        "predictions": {m: labels[METHOD_NAMES[m]].to_dict(orient="records") for m in methods},
     }
 
 
@@ -155,7 +158,7 @@ def compare_with_expected(result: dict, expected: dict, tol: float = 0.0015) -> 
     """Differences between a reproduced summary and a committed one (rounding tolerant)."""
     problems = []
     for method, numbers in expected.items():
-        if not isinstance(numbers, dict) or method in ("provenance", "detail"):
+        if not isinstance(numbers, dict) or method in ("provenance", "detail", "predictions"):
             continue
         got = result.get(method)
         if got is None:

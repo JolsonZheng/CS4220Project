@@ -67,7 +67,7 @@ ERROR_CATEGORIES = (
 )
 
 METHOD_NAMES = {"v1": "keyword_baseline_v1", "v2": "keyword_baseline_v2",
-                "v3": "keyword_baseline_v3", "v4": "keyword_baseline_v4"}
+                "v3": "keyword_baseline_v3", "v4": "keyword_baseline_v4", "v5": "keyword_baseline_v5"}
 
 # Category provenance in the error review sheet. Only rows a person confirmed count
 # towards the "at least 10 categorised errors" milestone.

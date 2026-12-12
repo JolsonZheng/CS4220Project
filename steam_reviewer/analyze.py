@@ -112,7 +112,7 @@ LABEL_COLUMNS = [
     'summary', 'label_error', 'label_method', 'themes',
 ]
 
-METHODS = ('v1', 'v2', 'v3', 'v4')
+METHODS = ('v1', 'v2', 'v3', 'v4', 'v5')
 
 
 def _contains(text: str, term: str) -> bool:
@@ -412,6 +412,40 @@ def label_review_v4(review_id: str, text: str) -> dict:
     return result
 
 
+# v5: explicit complaint cues, independent of overall sentiment.
+_COMPLAINT_CUES_V5 = {
+    "multiplayer": r"\b(?:cheating|cheat(?:er|ers)?|hacking|hackers?|smurfing|griefing)\b|\b(?:unfair|rigged|long|terrible)\s+(?:matches|matchmaking|queues?)\b",
+    "performance": r"\b(?:frame drops?|fps drops?|packet loss|rubberbanding|high ping|low fps|lag spikes?)\b",
+    "bugs": r"\b(?:keeps? crashing|game freezes?|crashes? on startup|cannot launch|can't launch)\b",
+    "developer_support": r"\b(?:no (?:updates|support|anti[- ]cheat)|(?:fix|improve) (?:the )?(?:anti[- ]cheat|servers|game)|(?:anti[- ]cheat|vac) (?:does not|doesn't|doesnt) work)\b",
+    "monetization": r"\b(?:pay[- ]to[- ]win|paywall|forced to pay|unplayable without prime)\b",
+    "gameplay": r"\b(?:not (?:very |really )?fun|boring gameplay|unresponsive controls|poor hit registration)\b",
+}
+_CUES_V5 = {theme: re.compile(pattern) for theme, pattern in _COMPLAINT_CUES_V5.items()}
+
+
+def label_review_v5(review_id: str, text: str) -> dict:
+    """Extend v4 complaint themes; preserve its sentiment and praise decisions."""
+    result = label_review_v4(review_id, text)
+    complaints, mentions = set(result['complaints']), set(result['themes'])
+    for clause in split_clauses(_normalize(text)):
+        for theme, pattern in _CUES_V5.items():
+            for match in pattern.finditer(clause):
+                # Do not turn absence of a problem into a complaint.
+                if _negated(clause, match.start()):
+                    continue
+                if re.search(r"\b(?:free of|without|removed|fixed|stopped)\s+(?:\w+\s+){0,2}$", clause[:match.start()]):
+                    continue
+                if re.match(r"\s+(?:is|are|was|were)\s+(?:gone|fixed|resolved)", clause[match.end():]):
+                    continue
+                complaints.add(theme)
+                mentions.add(theme)
+    result['complaints'] = [t for t in THEMES if t in complaints]
+    result['themes'] = [t for t in THEMES if t in mentions]
+    result['label_method'] = 'keyword_baseline_v5'
+    return result
+
+
 def label_review(review_id: str, text: str, method: str = 'v2') -> dict:
     """Find the sentiment and themes of a review with the chosen keyword baseline."""
     if method == 'v1':
@@ -422,6 +456,8 @@ def label_review(review_id: str, text: str, method: str = 'v2') -> dict:
         return label_review_v3(review_id, text)
     if method == 'v4':
         return label_review_v4(review_id, text)
+    if method == 'v5':
+        return label_review_v5(review_id, text)
     raise ValueError(f'unknown labeling method {method!r}; expected one of {METHODS}')
 
 

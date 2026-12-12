@@ -1,0 +1,234 @@
+{
+  "created_at": "2026-12-12T02:23:18.074914+00:00",
+  "rows": [
+    {
+      "set": "CP4 first set (App 440)",
+      "reference": "440_first_50",
+      "method": "v1",
+      "results_file": "data/results/440_ai_assisted_comparison_50.json",
+      "n_reviews": 50,
+      "sentiment_accuracy": 0.44,
+      "praise_precision": 0.2,
+      "praise_recall": 0.042,
+      "complaint_precision": null,
+      "complaint_recall": 0.0
+    },
+    {
+      "set": "CP4 first set (App 440)",
+      "reference": "440_first_50",
+      "method": "v2",
+      "results_file": "data/results/440_ai_assisted_comparison_50.json",
+      "n_reviews": 50,
+      "sentiment_accuracy": 0.58,
+      "praise_precision": 0.375,
+      "praise_recall": 0.25,
+      "complaint_precision": 0.75,
+      "complaint_recall": 0.3
+    },
+    {
+      "set": "CP4 second set (App 440)",
+      "reference": "440_second_50",
+      "method": "v1",
+      "results_file": "data/results/440_holdout_first.json",
+      "n_reviews": 50,
+      "sentiment_accuracy": 0.54,
+      "praise_precision": 0.5,
+      "praise_recall": 0.042,
+      "complaint_precision": null,
+      "complaint_recall": 0.0
+    },
+    {
+      "set": "CP4 second set (App 440)",
+      "reference": "440_second_50",
+      "method": "v2",
+      "results_file": "data/results/440_holdout_first.json",
+      "n_reviews": 50,
+      "sentiment_accuracy": 0.64,
+      "praise_precision": 0.571,
+      "praise_recall": 0.167,
+      "complaint_precision": null,
+      "complaint_recall": 0.0
+    },
+    {
+      "set": "CP5 rerun (App 440)",
+      "reference": "440_second_50_updated",
+      "method": "v1",
+      "results_file": "data/results/cp5_baseline/440_holdout_run_01.json",
+      "n_reviews": 50,
+      "sentiment_accuracy": 0.54,
+      "praise_precision": 0.5,
+      "praise_recall": 0.042,
+      "complaint_precision": null,
+      "complaint_recall": 0.0
+    },
+    {
+      "set": "CP5 rerun (App 440)",
+      "reference": "440_second_50_updated",
+      "method": "v2",
+      "results_file": "data/results/cp5_baseline/440_holdout_run_01.json",
+      "n_reviews": 50,
+      "sentiment_accuracy": 0.64,
+      "praise_precision": 0.571,
+      "praise_recall": 0.167,
+      "complaint_precision": null,
+      "complaint_recall": 0.0
+    },
+    {
+      "set": "CP5 rerun (App 440)",
+      "reference": "440_second_50_updated",
+      "method": "v3",
+      "results_file": "data/results/cp5_baseline/440_holdout_run_01.json",
+      "n_reviews": 50,
+      "sentiment_accuracy": 0.66,
+      "praise_precision": 0.75,
+      "praise_recall": 0.125,
+      "complaint_precision": 0.545,
+      "complaint_recall": 0.75
+    },
+    {
+      "set": "CP5 v3/v4 (App 440, reproduced)",
+      "reference": "440_second_50_updated",
+      "method": "v3",
+      "results_file": "data/results/440_v3_v4_reproduced.json",
+      "n_reviews": 50,
+      "sentiment_accuracy": 0.66,
+      "praise_precision": 0.75,
+      "praise_recall": 0.125,
+      "complaint_precision": 0.545,
+      "complaint_recall": 0.75
+    },
+    {
+      "set": "CP5 v3/v4 (App 440, reproduced)",
+      "reference": "440_second_50_updated",
+      "method": "v4",
+      "results_file": "data/results/440_v3_v4_reproduced.json",
+      "n_reviews": 50,
+      "sentiment_accuracy": 0.66,
+      "praise_precision": 0.8,
+      "praise_recall": 0.5,
+      "complaint_precision": 0.545,
+      "complaint_recall": 0.75
+    },
+    {
+      "set": "CP6 v3/v4/v5 (App 440)",
+      "reference": "440_second_50_updated",
+      "method": "v3",
+      "results_file": "data/results/440_cp6_comparison.json",
+      "n_reviews": 50,
+      "sentiment_accuracy": 0.66,
+      "praise_precision": 0.75,
+      "praise_recall": 0.125,
+      "complaint_precision": 0.545,
+      "complaint_recall": 0.75
+    },
+    {
+      "set": "CP6 v3/v4/v5 (App 440)",
+      "reference": "440_second_50_updated",
+      "method": "v4",
+      "results_file": "data/results/440_cp6_comparison.json",
+      "n_reviews": 50,
+      "sentiment_accuracy": 0.66,
+      "praise_precision": 0.8,
+      "praise_recall": 0.5,
+      "complaint_precision": 0.545,
+      "complaint_recall": 0.75
+    },
+    {
+      "set": "CP6 v3/v4/v5 (App 440)",
+      "reference": "440_second_50_updated",
+      "method": "v5",
+      "results_file": "data/results/440_cp6_comparison.json",
+      "n_reviews": 50,
+      "sentiment_accuracy": 0.66,
+      "praise_precision": 0.8,
+      "praise_recall": 0.5,
+      "complaint_precision": 0.545,
+      "complaint_recall": 0.75
+    },
+    {
+      "set": "CP6 v3/v4/v5 (App 730)",
+      "reference": "730_cp5_50",
+      "method": "v3",
+      "results_file": "data/results/730_cp6_comparison.json",
+      "n_reviews": 50,
+      "sentiment_accuracy": 0.58,
+      "praise_precision": 0.333,
+      "praise_recall": 0.182,
+      "complaint_precision": 0.857,
+      "complaint_recall": 0.545
+    },
+    {
+      "set": "CP6 v3/v4/v5 (App 730)",
+      "reference": "730_cp5_50",
+      "method": "v4",
+      "results_file": "data/results/730_cp6_comparison.json",
+      "n_reviews": 50,
+      "sentiment_accuracy": 0.58,
+      "praise_precision": 0.375,
+      "praise_recall": 0.273,
+      "complaint_precision": 0.857,
+      "complaint_recall": 0.545
+    },
+    {
+      "set": "CP6 v3/v4/v5 (App 730)",
+      "reference": "730_cp5_50",
+      "method": "v5",
+      "results_file": "data/results/730_cp6_comparison.json",
+      "n_reviews": 50,
+      "sentiment_accuracy": 0.58,
+      "praise_precision": 0.375,
+      "praise_recall": 0.273,
+      "complaint_precision": 0.889,
+      "complaint_recall": 0.727
+    },
+    {
+      "set": "CP5 v3/v4 (App 730)",
+      "reference": "730_cp5_50",
+      "method": "v3",
+      "results_file": "data/results/730_cp5_v3_v4_comparison.json",
+      "n_reviews": 50,
+      "sentiment_accuracy": 0.58,
+      "praise_precision": 0.333,
+      "praise_recall": 0.182,
+      "complaint_precision": 0.857,
+      "complaint_recall": 0.545
+    },
+    {
+      "set": "CP5 v3/v4 (App 730)",
+      "reference": "730_cp5_50",
+      "method": "v4",
+      "results_file": "data/results/730_cp5_v3_v4_comparison.json",
+      "n_reviews": 50,
+      "sentiment_accuracy": 0.58,
+      "praise_precision": 0.375,
+      "praise_recall": 0.273,
+      "complaint_precision": 0.857,
+      "complaint_recall": 0.545
+    }
+  ],
+  "cp4_set_differences": {
+    "shared_review_ids": 0,
+    "first_set_thumbs": {
+      "up": 42,
+      "down": 8
+    },
+    "second_set_thumbs": {
+      "up": 48,
+      "down": 2
+    },
+    "first_set_sentiments": {
+      "positive": 24,
+      "mixed": 19,
+      "negative": 7
+    },
+    "second_set_sentiments": {
+      "positive": 33,
+      "mixed": 14,
+      "negative": 3
+    },
+    "accuracy_second_minus_first": {
+      "v1": 0.1,
+      "v2": 0.06
+    }
+  }
+}

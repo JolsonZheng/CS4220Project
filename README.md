@@ -252,3 +252,38 @@ them, and add it as a separate row in the consolidated table.
 - `holdout --mode first` refuses to run: the first result is frozen on purpose; use `--mode rerun`.
 - `KeyError: 'recommendation_id'` on a CSV saved by Excel: the file has a byte-order mark;
   `final_eval` reads it with `utf-8-sig`, other modules expect plain UTF-8.
+
+## Checkpoint 6: complaint detection and browser dashboard
+
+Built on the instructor's `ai-suggestions/cp6` branch. Additional AI-assisted work adds v5 explicit complaint cues, per-review prediction exports, a local browser dashboard, tests, and corrected App 730 label provenance. v5 preserves v4 sentiment and praise. App 730 complaint recall increases from 54.5% to 72.7% and precision from 85.7% to 88.9%; App 440 metrics are unchanged. These are existing reference sets, not a new blind test. Praise recall remains a limitation (27.3% on App 730).
+
+From the repository root:
+
+```powershell
+python -m pip install -r requirements.txt
+python -m steam_reviewer.web
+```
+
+Open http://127.0.0.1:8501. Use saved mode for App 440 or 730 (offline), or live mode to request Steam reviews. Enter a game name or App ID in either field to compare games (saved mode supports TF2 and CS2 aliases; live mode searches Steam Store and lists candidate IDs for ambiguous names), analyze using the default v5 model, and expand individual review predictions. Results display the official game title with the App ID below it; numeric live inputs use Steam Store app details for title lookup and fall back to the ID if metadata is unavailable. Review limit is per game; median review length is in characters. Press Ctrl+C to stop. The dashboard uses Python's standard-library HTTP server, intended for local use only, not public deployment.
+
+Reproduce Checkpoint 6 (offline):
+
+```powershell
+python -m steam_reviewer.final_eval evaluate data/manual/440_manual_verified_second_50_updated.csv --methods v3 v4 v5 --out data/results/440_cp6_comparison.json
+python -m steam_reviewer.final_eval evaluate data/manual/730_cp5_reference_50_labeled.csv --methods v3 v4 v5 --out data/results/730_cp6_comparison.json
+python -m steam_reviewer.final_eval provenance
+python -m steam_reviewer.final_eval consolidate
+python -m pytest -q
+```
+
+Expected v5: App 440 sentiment 0.66, praise precision/recall 0.80/0.50, complaint precision/recall 0.545/0.75; App 730 sentiment 0.58, praise precision/recall 0.375/0.273, complaint precision/recall 0.889/0.727. Each comparison includes predictions for all 50 reviews per model. App 730 provenance reports 50 `ai_assisted` labels. The 12 App 440 suggested error categories still require personal verification; do not claim the milestone as complete. The dashboard now supports a shared requested UTC date window, but the saved App 440 and 730 datasets have no overlapping dates. An actual matched-period evaluation remains outstanding.
+
+Each game result includes a **View on Steam** link to its store page, opening in a new tab using the resolved App ID.
+
+### Dashboard features and time-window comparison
+
+Compare two games using three tabs: Game comparison and one report per game. The website uses v5 only; historical model evaluation commands remain available. The overview compares counts and sample-normalized percentages. Choose all sampled dates, the last 7/30/90 UTC calendar days (including today), or an inclusive custom UTC range. Both games receive the same requested range. Live date filtering searches at most 1,000 recent reviews per game before filtering and applying the requested per-game limit; it is not exhaustive historical retrieval. Saved mode filters the existing snapshots. Empty ranges produce an error; comparison warns if observed date ranges do not overlap. Saved App 440 spans October 9–11, 2026 and App 730 spans November 8, 2026; they cannot establish a matched-period evaluation.
+
+Each game report shows daily/weekly/monthly sentiment and Steam recommendation trends, with fewer than five reviews marked low sample. Theme names open matching review rows. Search by keyword or ID, filter by sentiment and praise/complaint themes, and sort by date or length. CSV exports all analyzed rows (not just filtered rows); JSON includes statistics, insights, and per-review predictions. Review IDs link to Steam where an author Steam ID exists. Live mode displays official Steam header artwork when available, and provides debounced game-name suggestions. Saved mode remains offline, so artwork is omitted. A loading indicator and retry button accompany analysis. Live review pages are cached in memory for five minutes (up to 16 sample keys); restarting clears the cache. The maximum review limit is 1,000. No new dependencies are required.
+
+Example saved test: compare TF2 and CS2 with a custom range 2026-10-01 to 2026-11-30; both reports appear with a non-overlap warning. To test an actual matched-period comparison, collect both games during the same date window and verify the observed dates and sample sizes. All trends and theme classifications describe sampled reviews, not population-level estimates.

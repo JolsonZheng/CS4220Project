@@ -1,0 +1,1606 @@
+{
+  "v3": {
+    "n_reviews": 50,
+    "sentiment_accuracy": 0.58,
+    "praise_precision": 0.333,
+    "praise_recall": 0.182,
+    "complaint_precision": 0.857,
+    "complaint_recall": 0.545
+  },
+  "v4": {
+    "n_reviews": 50,
+    "sentiment_accuracy": 0.58,
+    "praise_precision": 0.375,
+    "praise_recall": 0.273,
+    "complaint_precision": 0.857,
+    "complaint_recall": 0.545
+  },
+  "provenance": {
+    "created_at": "2026-12-12T02:23:11.998869+00:00",
+    "reference_file": "data/manual/730_cp5_reference_50_labeled.csv",
+    "reference_sha256": "5774769a39c10ab5026cd53df4015e8424b67a2a18259327687a86879d707f84",
+    "rules_sha256": "e5caef6888ecc24155b71af35282c080ef94f37286af33117f642ae2993049d5",
+    "methods": [
+      "keyword_baseline_v3",
+      "keyword_baseline_v4"
+    ]
+  },
+  "detail": {
+    "n_common": 50,
+    "summary": {
+      "keyword_baseline_v3": {
+        "sentiment_accuracy": 0.58,
+        "sentiment_coverage": 0.44,
+        "praise_recall": 0.182,
+        "complaints_recall": 0.545
+      },
+      "keyword_baseline_v4": {
+        "sentiment_accuracy": 0.58,
+        "sentiment_coverage": 0.44,
+        "praise_recall": 0.273,
+        "complaints_recall": 0.545
+      }
+    },
+    "methods": {
+      "keyword_baseline_v3": {
+        "n_compared": 50,
+        "label_sources": {
+          "ai_assisted": 50
+        },
+        "true_sentiment_counts": {
+          "positive": 15,
+          "negative": 22,
+          "mixed": 13
+        },
+        "sentiment_accuracy": 0.58,
+        "sentiment_coverage": 0.44,
+        "polar_accuracy": 0.864,
+        "sentiment_confusion": {
+          "positive": {
+            "positive": 9,
+            "negative": 0,
+            "mixed": 6
+          },
+          "negative": {
+            "positive": 0,
+            "negative": 10,
+            "mixed": 12
+          },
+          "mixed": {
+            "positive": 2,
+            "negative": 1,
+            "mixed": 10
+          }
+        },
+        "n_disagreements": 21,
+        "disagreements": [
+          {
+            "recommendation_id": "240732316",
+            "true": "mixed",
+            "pred": "positive"
+          },
+          {
+            "recommendation_id": "240731933",
+            "true": "negative",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240731220",
+            "true": "mixed",
+            "pred": "positive"
+          },
+          {
+            "recommendation_id": "240731027",
+            "true": "positive",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240730474",
+            "true": "positive",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240729921",
+            "true": "positive",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240729271",
+            "true": "negative",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240727821",
+            "true": "positive",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240727627",
+            "true": "positive",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240726851",
+            "true": "positive",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240730296",
+            "true": "negative",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240729679",
+            "true": "negative",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240728311",
+            "true": "negative",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240725724",
+            "true": "negative",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240722863",
+            "true": "negative",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240719513",
+            "true": "negative",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240712851",
+            "true": "negative",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240712456",
+            "true": "mixed",
+            "pred": "negative"
+          },
+          {
+            "recommendation_id": "240708271",
+            "true": "negative",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240705604",
+            "true": "negative",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240704983",
+            "true": "negative",
+            "pred": "mixed"
+          }
+        ],
+        "themes": {
+          "praise": {
+            "precision": 0.333,
+            "recall": 0.182,
+            "support": 11
+          },
+          "complaints": {
+            "precision": 0.857,
+            "recall": 0.545,
+            "support": 22
+          },
+          "mentions": {
+            "precision": 0.731,
+            "recall": 0.576,
+            "support": 33
+          }
+        },
+        "per_theme": {
+          "gameplay": {
+            "precision": 1.0,
+            "recall": 0.167,
+            "support": 6
+          },
+          "bugs": {
+            "precision": 0.0,
+            "recall": null,
+            "support": 0
+          },
+          "price_value": {
+            "precision": 0.0,
+            "recall": null,
+            "support": 0
+          },
+          "content_length": {
+            "precision": 0.0,
+            "recall": null,
+            "support": 0
+          },
+          "multiplayer": {
+            "precision": 0.875,
+            "recall": 0.5,
+            "support": 14
+          },
+          "difficulty": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 2
+          },
+          "monetization": {
+            "precision": null,
+            "recall": 0.0,
+            "support": 4
+          },
+          "developer_support": {
+            "precision": 0.8,
+            "recall": 0.571,
+            "support": 7
+          }
+        }
+      },
+      "keyword_baseline_v4": {
+        "n_compared": 50,
+        "label_sources": {
+          "ai_assisted": 50
+        },
+        "true_sentiment_counts": {
+          "positive": 15,
+          "negative": 22,
+          "mixed": 13
+        },
+        "sentiment_accuracy": 0.58,
+        "sentiment_coverage": 0.44,
+        "polar_accuracy": 0.864,
+        "sentiment_confusion": {
+          "positive": {
+            "positive": 9,
+            "negative": 0,
+            "mixed": 6
+          },
+          "negative": {
+            "positive": 0,
+            "negative": 10,
+            "mixed": 12
+          },
+          "mixed": {
+            "positive": 2,
+            "negative": 1,
+            "mixed": 10
+          }
+        },
+        "n_disagreements": 21,
+        "disagreements": [
+          {
+            "recommendation_id": "240732316",
+            "true": "mixed",
+            "pred": "positive"
+          },
+          {
+            "recommendation_id": "240731933",
+            "true": "negative",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240731220",
+            "true": "mixed",
+            "pred": "positive"
+          },
+          {
+            "recommendation_id": "240731027",
+            "true": "positive",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240730474",
+            "true": "positive",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240729921",
+            "true": "positive",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240729271",
+            "true": "negative",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240727821",
+            "true": "positive",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240727627",
+            "true": "positive",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240726851",
+            "true": "positive",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240730296",
+            "true": "negative",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240729679",
+            "true": "negative",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240728311",
+            "true": "negative",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240725724",
+            "true": "negative",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240722863",
+            "true": "negative",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240719513",
+            "true": "negative",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240712851",
+            "true": "negative",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240712456",
+            "true": "mixed",
+            "pred": "negative"
+          },
+          {
+            "recommendation_id": "240708271",
+            "true": "negative",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240705604",
+            "true": "negative",
+            "pred": "mixed"
+          },
+          {
+            "recommendation_id": "240704983",
+            "true": "negative",
+            "pred": "mixed"
+          }
+        ],
+        "themes": {
+          "praise": {
+            "precision": 0.375,
+            "recall": 0.273,
+            "support": 11
+          },
+          "complaints": {
+            "precision": 0.857,
+            "recall": 0.545,
+            "support": 22
+          },
+          "mentions": {
+            "precision": 0.75,
+            "recall": 0.636,
+            "support": 33
+          }
+        },
+        "per_theme": {
+          "gameplay": {
+            "precision": 0.667,
+            "recall": 0.333,
+            "support": 6
+          },
+          "bugs": {
+            "precision": 0.0,
+            "recall": null,
+            "support": 0
+          },
+          "price_value": {
+            "precision": 0.0,
+            "recall": null,
+            "support": 0
+          },
+          "content_length": {
+            "precision": 0.0,
+            "recall": null,
+            "support": 0
+          },
+          "multiplayer": {
+            "precision": 0.875,
+            "recall": 0.5,
+            "support": 14
+          },
+          "difficulty": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "support": 2
+          },
+          "monetization": {
+            "precision": null,
+            "recall": 0.0,
+            "support": 4
+          },
+          "developer_support": {
+            "precision": 0.8,
+            "recall": 0.571,
+            "support": 7
+          }
+        }
+      }
+    }
+  },
+  "predictions": {
+    "v3": [
+      {
+        "recommendation_id": "240732751",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240732443",
+        "sentiment": "positive",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240732316",
+        "sentiment": "positive",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240732169",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240732141",
+        "sentiment": "positive",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240731933",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240731793",
+        "sentiment": "positive",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240731579",
+        "sentiment": "positive",
+        "praise": [
+          "gameplay",
+          "content_length"
+        ],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": [
+          "gameplay",
+          "content_length"
+        ]
+      },
+      {
+        "recommendation_id": "240731250",
+        "sentiment": "negative",
+        "praise": [],
+        "complaints": [
+          "price_value"
+        ],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": [
+          "price_value"
+        ]
+      },
+      {
+        "recommendation_id": "240731220",
+        "sentiment": "positive",
+        "praise": [
+          "content_length",
+          "developer_support"
+        ],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": [
+          "content_length",
+          "developer_support"
+        ]
+      },
+      {
+        "recommendation_id": "240731027",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240730474",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240729929",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240729921",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": [
+          "monetization"
+        ]
+      },
+      {
+        "recommendation_id": "240729825",
+        "sentiment": "positive",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240729660",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240729334",
+        "sentiment": "positive",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240729271",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240729144",
+        "sentiment": "positive",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240728939",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240728618",
+        "sentiment": "positive",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240728470",
+        "sentiment": "positive",
+        "praise": [
+          "difficulty"
+        ],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": [
+          "difficulty"
+        ]
+      },
+      {
+        "recommendation_id": "240727821",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240727627",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240726851",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240732765",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": [
+          "monetization"
+        ]
+      },
+      {
+        "recommendation_id": "240732103",
+        "sentiment": "negative",
+        "praise": [],
+        "complaints": [
+          "multiplayer",
+          "developer_support"
+        ],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": [
+          "multiplayer",
+          "developer_support"
+        ]
+      },
+      {
+        "recommendation_id": "240730296",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240729679",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240728311",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240726778",
+        "sentiment": "negative",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240725989",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": [
+          "multiplayer"
+        ]
+      },
+      {
+        "recommendation_id": "240725724",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": [
+          "price_value"
+        ]
+      },
+      {
+        "recommendation_id": "240724712",
+        "sentiment": "negative",
+        "praise": [],
+        "complaints": [
+          "multiplayer"
+        ],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": [
+          "multiplayer"
+        ]
+      },
+      {
+        "recommendation_id": "240724511",
+        "sentiment": "negative",
+        "praise": [],
+        "complaints": [
+          "multiplayer",
+          "developer_support"
+        ],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": [
+          "multiplayer",
+          "developer_support"
+        ]
+      },
+      {
+        "recommendation_id": "240722863",
+        "sentiment": "mixed",
+        "praise": [
+          "multiplayer"
+        ],
+        "complaints": [
+          "difficulty"
+        ],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": [
+          "multiplayer",
+          "difficulty"
+        ]
+      },
+      {
+        "recommendation_id": "240719513",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240719026",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240718751",
+        "sentiment": "negative",
+        "praise": [],
+        "complaints": [
+          "multiplayer"
+        ],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": [
+          "multiplayer"
+        ]
+      },
+      {
+        "recommendation_id": "240717386",
+        "sentiment": "negative",
+        "praise": [],
+        "complaints": [
+          "bugs",
+          "multiplayer",
+          "developer_support"
+        ],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": [
+          "bugs",
+          "multiplayer",
+          "developer_support"
+        ]
+      },
+      {
+        "recommendation_id": "240714878",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240713489",
+        "sentiment": "negative",
+        "praise": [],
+        "complaints": [
+          "multiplayer"
+        ],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": [
+          "multiplayer"
+        ]
+      },
+      {
+        "recommendation_id": "240712851",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240712456",
+        "sentiment": "negative",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240710205",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240710181",
+        "sentiment": "negative",
+        "praise": [],
+        "complaints": [
+          "multiplayer",
+          "developer_support"
+        ],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": [
+          "multiplayer",
+          "developer_support"
+        ]
+      },
+      {
+        "recommendation_id": "240708271",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240707631",
+        "sentiment": "negative",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240705604",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240704983",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v3",
+        "themes": [
+          "multiplayer",
+          "developer_support"
+        ]
+      }
+    ],
+    "v4": [
+      {
+        "recommendation_id": "240732751",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240732443",
+        "sentiment": "positive",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240732316",
+        "sentiment": "positive",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240732169",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240732141",
+        "sentiment": "positive",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240731933",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240731793",
+        "sentiment": "positive",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240731579",
+        "sentiment": "positive",
+        "praise": [
+          "gameplay",
+          "content_length"
+        ],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": [
+          "gameplay",
+          "content_length"
+        ]
+      },
+      {
+        "recommendation_id": "240731250",
+        "sentiment": "negative",
+        "praise": [],
+        "complaints": [
+          "price_value"
+        ],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": [
+          "price_value"
+        ]
+      },
+      {
+        "recommendation_id": "240731220",
+        "sentiment": "positive",
+        "praise": [
+          "content_length",
+          "developer_support"
+        ],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": [
+          "content_length",
+          "developer_support"
+        ]
+      },
+      {
+        "recommendation_id": "240731027",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240730474",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240729929",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240729921",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": [
+          "monetization"
+        ]
+      },
+      {
+        "recommendation_id": "240729825",
+        "sentiment": "positive",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240729660",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240729334",
+        "sentiment": "positive",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240729271",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240729144",
+        "sentiment": "positive",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240728939",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240728618",
+        "sentiment": "positive",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240728470",
+        "sentiment": "positive",
+        "praise": [
+          "gameplay",
+          "difficulty"
+        ],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": [
+          "gameplay",
+          "difficulty"
+        ]
+      },
+      {
+        "recommendation_id": "240727821",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240727627",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240726851",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240732765",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": [
+          "monetization"
+        ]
+      },
+      {
+        "recommendation_id": "240732103",
+        "sentiment": "negative",
+        "praise": [],
+        "complaints": [
+          "multiplayer",
+          "developer_support"
+        ],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": [
+          "multiplayer",
+          "developer_support"
+        ]
+      },
+      {
+        "recommendation_id": "240730296",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240729679",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240728311",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240726778",
+        "sentiment": "negative",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240725989",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": [
+          "multiplayer"
+        ]
+      },
+      {
+        "recommendation_id": "240725724",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": [
+          "price_value"
+        ]
+      },
+      {
+        "recommendation_id": "240724712",
+        "sentiment": "negative",
+        "praise": [],
+        "complaints": [
+          "multiplayer"
+        ],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": [
+          "multiplayer"
+        ]
+      },
+      {
+        "recommendation_id": "240724511",
+        "sentiment": "negative",
+        "praise": [],
+        "complaints": [
+          "multiplayer",
+          "developer_support"
+        ],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": [
+          "multiplayer",
+          "developer_support"
+        ]
+      },
+      {
+        "recommendation_id": "240722863",
+        "sentiment": "mixed",
+        "praise": [
+          "multiplayer"
+        ],
+        "complaints": [
+          "difficulty"
+        ],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": [
+          "multiplayer",
+          "difficulty"
+        ]
+      },
+      {
+        "recommendation_id": "240719513",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240719026",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240718751",
+        "sentiment": "negative",
+        "praise": [],
+        "complaints": [
+          "multiplayer"
+        ],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": [
+          "multiplayer"
+        ]
+      },
+      {
+        "recommendation_id": "240717386",
+        "sentiment": "negative",
+        "praise": [],
+        "complaints": [
+          "bugs",
+          "multiplayer",
+          "developer_support"
+        ],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": [
+          "bugs",
+          "multiplayer",
+          "developer_support"
+        ]
+      },
+      {
+        "recommendation_id": "240714878",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240713489",
+        "sentiment": "negative",
+        "praise": [],
+        "complaints": [
+          "multiplayer"
+        ],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": [
+          "multiplayer"
+        ]
+      },
+      {
+        "recommendation_id": "240712851",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240712456",
+        "sentiment": "negative",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240710205",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240710181",
+        "sentiment": "negative",
+        "praise": [],
+        "complaints": [
+          "multiplayer",
+          "developer_support"
+        ],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": [
+          "multiplayer",
+          "developer_support"
+        ]
+      },
+      {
+        "recommendation_id": "240708271",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240707631",
+        "sentiment": "negative",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240705604",
+        "sentiment": "mixed",
+        "praise": [],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": []
+      },
+      {
+        "recommendation_id": "240704983",
+        "sentiment": "mixed",
+        "praise": [
+          "gameplay"
+        ],
+        "complaints": [],
+        "summary": "",
+        "label_error": null,
+        "label_method": "keyword_baseline_v4",
+        "themes": [
+          "gameplay",
+          "multiplayer",
+          "developer_support"
+        ]
+      }
+    ]
+  }
+}
